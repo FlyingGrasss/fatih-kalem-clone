@@ -52,6 +52,19 @@ contextBridge.exposeInMainWorld('fatihKalem', {
   setDrawingMode: (enabled) => ipcRenderer.invoke('overlay:set-mode', Boolean(enabled)),
 
   /**
+   * Screen areas that stay clickable in hand mode, in window coordinates.
+   * @param {Array<{x: number, y: number, width: number, height: number}>} regions
+   * @returns {void}
+   */
+  setMenuRegions: (regions) => ipcRenderer.send('overlay:menu-regions', regions),
+
+  /**
+   * Closes the app.
+   * @returns {void}
+   */
+  quit: () => ipcRenderer.send('app:quit'),
+
+  /**
    * @param {(enabled: boolean) => void} callback
    * @returns {void}
    */
@@ -113,26 +126,5 @@ contextBridge.exposeInMainWorld('fatihKalem', {
   saveRecording: (data, suggestedName) => ipcRenderer.invoke('recording:save', {
     data: new Uint8Array(data),
     suggestedName
-  }),
-
-  /**
-   * Fired when the main process wants to close the window and needs the
-   * renderer to resolve unsaved changes first.
-   * @param {(request: {requestId: number}) => void} callback
-   * @returns {void}
-   */
-  onConfirmClose: (callback) => subscribe('app:confirm-close', callback),
-
-  /**
-   * Answers a pending close request.
-   * @param {number} requestId
-   * @param {boolean} shouldClose
-   * @returns {void}
-   */
-  respondToClose: (requestId, shouldClose) => {
-    ipcRenderer.send('app:close-response', {
-      requestId,
-      close: Boolean(shouldClose)
-    });
-  }
+  })
 });

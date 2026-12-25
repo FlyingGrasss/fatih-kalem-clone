@@ -14,35 +14,35 @@
   const toolStrip = byId('toolStrip');
   const toolbar = byId('toolbar');
   const toolbarGrip = byId('toolbarGrip');
-  const modeStatus = byId('modeStatus');
-  const modeText = byId('modeText');
+  const handBtn = byId('handBtn');
+  const closeBtn = byId('closeBtn');
+  const eraserBtn = byId('eraserBtn');
+  const eraserPanel = byId('eraserPanel');
+  const hueRange = byId('hueRange');
+  const shadeRange = byId('shadeRange');
+  const shapeColors = byId('shapeColors');
+  const paperGrid = byId('paperGrid');
+  const paperImage = byId('paperImage');
   const shapeBtn = byId('shapeBtn');
-  const shapeBtnLabel = byId('shapeBtnLabel');
   const shapePanel = byId('shapePanel');
-  const shapeClose = byId('shapeClose');
   const shapeGrid = byId('shapeGrid');
   const pressureToggle = byId('pressureToggle');
   const pagePrev = byId('pagePrev');
   const pageNext = byId('pageNext');
   const pageMenuBtn = byId('pageMenuBtn');
   const pageLabel = byId('pageLabel');
-  const dirtyDot = byId('dirtyDot');
   const pagePanel = byId('pagePanel');
   const pageClose = byId('pageClose');
   const pageAdd = byId('pageAdd');
+  const pageGrid = byId('pageGrid');
+  const pageCardTemplate = byId('pageCardTemplate');
   const pageImage = byId('pageImage');
   const pageCapture = byId('pageCapture');
   const pageBackgroundClear = byId('pageBackgroundClear');
-  const pageDuplicate = byId('pageDuplicate');
-  const pageDelete = byId('pageDelete');
-  const pageStatus = byId('pageStatus');
   const projectSave = byId('projectSave');
   const projectOpen = byId('projectOpen');
   const styleBtn = byId('styleBtn');
-  const colorDot = byId('colorDot');
-  const styleSummary = byId('styleSummary');
   const stylePanel = byId('stylePanel');
-  const styleClose = byId('styleClose');
   const paletteGrid = byId('paletteGrid');
   const penWidthGroup = byId('penWidthGroup');
   const eraserGroup = byId('eraserGroup');
@@ -59,11 +59,8 @@
   const settingsClose = byId('settingsClose');
   const smoothingToggle = byId('smoothingToggle');
   const flashToggle = byId('flashToggle');
-  const lockToggle = byId('lockToggle');
-  const lockHint = byId('lockHint');
   const dockLeft = byId('dockLeft');
   const dockRight = byId('dockRight');
-  const collapseBtn = byId('collapseBtn');
   const stage = byId('stage');
   const bgCanvas = byId('bgCanvas');
   const drawCanvas = byId('drawCanvas');
@@ -79,14 +76,6 @@
   const curtainResize = byId('curtainResize');
   const toastRegion = byId('toastRegion');
   const flashOverlay = byId('flashOverlay');
-  const clearDialog = byId('clearDialog');
-  const clearCancel = byId('clearCancel');
-  const clearConfirm = byId('clearConfirm');
-  const unsavedDialog = byId('unsavedDialog');
-  const unsavedDesc = byId('unsavedDesc');
-  const unsavedCancel = byId('unsavedCancel');
-  const unsavedDiscard = byId('unsavedDiscard');
-  const unsavedSave = byId('unsavedSave');
 
   const ctx = drawCanvas.getContext('2d');
   const previewCtx = previewCanvas.getContext('2d');
@@ -100,44 +89,59 @@
     return;
   }
 
+  // İlk altı renk en çok kullanılanlardır; şekil menüsünde de görünür.
   const COLORS = [
     { hex: '#18181b', name: 'Siyah' },
-    { hex: '#ffffff', name: 'Beyaz' },
-    { hex: '#71717a', name: 'Gri' },
-    { hex: '#a1a1aa', name: 'Açık gri' },
-    { hex: '#b91c1c', name: 'Koyu kırmızı' },
     { hex: '#ef4444', name: 'Kırmızı' },
-    { hex: '#ea580c', name: 'Turuncu' },
-    { hex: '#f59e0b', name: 'Hardal' },
-    { hex: '#facc15', name: 'Sarı' },
-    { hex: '#84cc16', name: 'Fıstık yeşili' },
-    { hex: '#22c55e', name: 'Yeşil' },
-    { hex: '#15803d', name: 'Koyu yeşil' },
-    { hex: '#14b8a6', name: 'Turkuaz' },
-    { hex: '#06b6d4', name: 'Camgöbeği' },
-    { hex: '#0ea5e9', name: 'Gök mavisi' },
     { hex: '#2563eb', name: 'Mavi' },
+    { hex: '#22c55e', name: 'Yeşil' },
+    { hex: '#ea580c', name: 'Turuncu' },
+    { hex: '#facc15', name: 'Sarı' },
+    { hex: '#ffffff', name: 'Beyaz' },
+    { hex: '#b91c1c', name: 'Koyu kırmızı' },
     { hex: '#1e3a8a', name: 'Lacivert' },
-    { hex: '#6366f1', name: 'İndigo' },
-    { hex: '#7c3aed', name: 'Mor' },
-    { hex: '#a855f7', name: 'Açık mor' },
-    { hex: '#d946ef', name: 'Fuşya' },
-    { hex: '#ec4899', name: 'Pembe' },
+    { hex: '#15803d', name: 'Koyu yeşil' },
+    { hex: '#92400e', name: 'Kahverengi' },
+    { hex: '#f59e0b', name: 'Hardal' },
+    { hex: '#71717a', name: 'Gri' },
     { hex: '#f43f5e', name: 'Gül' },
-    { hex: '#92400e', name: 'Kahverengi' }
+    { hex: '#0ea5e9', name: 'Gök mavisi' },
+    { hex: '#84cc16', name: 'Fıstık yeşili' },
+    { hex: '#7c3aed', name: 'Mor' },
+    { hex: '#ec4899', name: 'Pembe' },
+    { hex: '#a1a1aa', name: 'Açık gri' },
+    { hex: '#d946ef', name: 'Fuşya' },
+    { hex: '#06b6d4', name: 'Camgöbeği' },
+    { hex: '#14b8a6', name: 'Turkuaz' },
+    { hex: '#a855f7', name: 'Açık mor' },
+    { hex: '#6366f1', name: 'İndigo' }
   ];
+  const PAPERS = {
+    white: 'Beyaz sayfa',
+    grid: 'Kareli sayfa',
+    lined: 'Çizgili sayfa',
+    black: 'Kara tahta'
+  };
 
-  const PEN_WIDTHS = [2, 4, 8];
-  const HIGHLIGHT_WIDTHS = [16, 26, 38];
+  const PAGE_BUTTON_SPACE = 68;
+  const PEN_WIDTHS = [1, 2, 4, 8, 14, 22];
+  const HIGHLIGHT_WIDTHS = [10, 16, 26, 38, 52, 70];
   const HIGHLIGHTER_ALPHA = 0.3;
-  const ERASER_SIZES = [24, 48];
+  const ERASER_SIZES = [16, 24, 48, 80];
   const MAX_HISTORY = 30;
   const MAX_PAGES = 60;
   const MAX_TOASTS = 3;
   const TOAST_MS = 3800;
+  const TOAST_ACTION_MS = 7000;
   const TOAST_LEAVE_MS = 170;
   const LASER_LIFETIME_MS = 1200;
   const LASER_MAX_POINTS = 320;
+  const LASER_PIECES = 10;
+  const LASER_PASSES = [
+    { width: 18, alpha: 0.16 },
+    { width: 8.5, alpha: 0.35 },
+    { width: 3.2, alpha: 0.96 }
+  ];
   const RECORD_FPS = 10;
   const RECORD_LIMIT_MS = 10 * 60 * 1000;
   const RECORD_WARN_MS = 9 * 60 * 1000;
@@ -146,7 +150,7 @@
   const MAX_PROJECT_CONTENT_LENGTH = 200 * 1024 * 1024;
   const MAX_BACKGROUND_DATA_URL_LENGTH = 90 * 1024 * 1024;
   const PROJECT_VERSION = 1;
-  const SHAPE_TOOLS = new Set(['line', 'arrow', 'rect', 'ellipse', 'triangle', 'star', 'dashed-rect']);
+  const SHAPE_TOOLS = new Set(['line', 'arrow', 'rect', 'ellipse', 'triangle', 'star', 'dashed-rect', 'dashed-line']);
   const SHAPE_LABELS = {
     line: 'Çizgi',
     arrow: 'Ok',
@@ -154,7 +158,8 @@
     ellipse: 'Elips',
     triangle: 'Üçgen',
     star: 'Yıldız',
-    'dashed-rect': 'Kesikli'
+    'dashed-rect': 'Kesikli dikdörtgen',
+    'dashed-line': 'Kesikli çizgi'
   };
   const SHAPE_SHORTCUTS = {
     line: 'L',
@@ -163,7 +168,8 @@
     ellipse: 'O',
     triangle: 'T',
     star: 'Y',
-    'dashed-rect': 'K'
+    'dashed-rect': 'K',
+    'dashed-line': 'D'
   };
   const TOOL_SHORTCUTS = {
     p: 'pen',
@@ -176,22 +182,18 @@
     o: 'ellipse',
     t: 'triangle',
     y: 'star',
-    k: 'dashed-rect'
-  };
-  const SECTION_LABELS = {
-    draw: 'çizim araçları',
-    shapes: 'şekiller',
-    pages: 'sayfalar',
-    history: 'geçmiş',
-    actions: 'işlemler'
+    k: 'dashed-rect',
+    d: 'dashed-line'
   };
   const VALID_TOOLS = new Set(['pen', 'highlighter', 'eraser', 'laser', ...SHAPE_TOOLS]);
   const VALID_FREE_TOOLS = new Set(['pen', 'highlighter', 'eraser']);
 
   const state = {
     tool: 'pen',
+    penKind: 'pen',
     color: '#18181b',
-    colorName: 'Siyah',
+    // Kalem ve fosforlu kalem kendi rengini hatırlar.
+    colors: { pen: '#18181b', highlighter: '#facc15' },
     penWidth: 4,
     eraserSize: 24,
     drawingMode: true,
@@ -218,7 +220,6 @@
   let exporting = false;
   let backgroundBusy = false;
   let projectBusy = false;
-  let unsavedContext = null;
   let flashTimer = 0;
   let fitFrame = 0;
   let toolbarFitFrame = 0;
@@ -234,8 +235,9 @@
   const backgroundCache = new Map();
   const panelAnchors = new Map([
     [stylePanel, styleBtn],
+    [eraserPanel, eraserBtn],
     [shapePanel, shapeBtn],
-    [pagePanel, pageMenuBtn],
+    [pagePanel, settingsBtn],
     [settingsPanel, settingsBtn]
   ]);
 
@@ -268,11 +270,11 @@
 
   function penWidthIndex() {
     const index = PEN_WIDTHS.indexOf(state.penWidth);
-    return index === -1 ? 1 : index;
+    return index === -1 ? 2 : index;
   }
 
   function widthLabel() {
-    return ['İnce', 'Orta', 'Kalın'][penWidthIndex()];
+    return ['Çok ince', 'İnce', 'Orta', 'Kalın', 'Çok kalın', 'En kalın'][penWidthIndex()];
   }
 
   function activeStrokeWidth() {
@@ -287,7 +289,7 @@
 
   function isTypingTarget(target) {
     return target instanceof Element
-      && Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
+      && Boolean(target.closest('input:not([type="range"]), textarea, select, [contenteditable="true"]'));
   }
 
   function pressureScale(pressure) {
@@ -310,20 +312,50 @@
     });
   }
 
-  function showToast(message, tone = 'info') {
+  function showToast(message, tone = 'info', action = null) {
     const toast = document.createElement('div');
     toast.className = `toast toast-${tone}`;
     toast.textContent = message;
+
+    if (action) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'toast-action';
+      button.textContent = action.label;
+      button.addEventListener('click', () => {
+        toast.remove();
+        action.run();
+      });
+      toast.append(button);
+    }
+
     toastRegion.append(toast);
 
     while (toastRegion.children.length > MAX_TOASTS) {
       toastRegion.firstElementChild?.remove();
     }
 
+    positionToasts();
     window.setTimeout(() => {
       toast.classList.add('is-leaving');
       window.setTimeout(() => toast.remove(), TOAST_LEAVE_MS);
-    }, TOAST_MS);
+    }, action ? TOAST_ACTION_MS : TOAST_MS);
+  }
+
+  // Bildirimler menünün hemen üstünde, yer yoksa altında durur.
+  function positionToasts() {
+    if (toastRegion.childElementCount === 0) {
+      return;
+    }
+
+    const bar = toolbar.getBoundingClientRect();
+    const onLeft = bar.left + bar.width / 2 < window.innerWidth / 2;
+    const above = bar.top >= 140;
+    toastRegion.style.left = onLeft ? `${bar.left}px` : 'auto';
+    toastRegion.style.right = onLeft ? 'auto' : `${window.innerWidth - bar.right}px`;
+    toastRegion.style.top = above ? 'auto' : `${bar.bottom + 8}px`;
+    toastRegion.style.bottom = above ? `${window.innerHeight - bar.top + 8}px` : 'auto';
+    toastRegion.style.alignItems = onLeft ? 'flex-start' : 'flex-end';
   }
 
   function fileStamp() {
@@ -365,22 +397,66 @@
 
   // Palette and style ------------------------------------------------------
 
-  function buildPalette() {
-    const fragment = document.createDocumentFragment();
-
-    for (const color of COLORS) {
+  function buildSwatches(container, colors) {
+    container.replaceChildren(...colors.map((color) => {
       const swatch = document.createElement('button');
       swatch.type = 'button';
       swatch.className = 'swatch';
       swatch.dataset.color = color.hex;
       swatch.style.setProperty('--swatch', color.hex);
       swatch.setAttribute('aria-label', color.name);
-      swatch.setAttribute('aria-pressed', String(color.hex === state.color));
       swatch.title = color.name;
-      fragment.append(swatch);
+      return swatch;
+    }));
+
+    container.addEventListener('click', (event) => {
+      const swatch = event.target instanceof Element
+        ? event.target.closest('button[data-color]')
+        : null;
+
+      if (swatch) {
+        setColor(swatch.dataset.color);
+        syncColorRanges();
+      }
+    });
+  }
+
+  function hslToHex(hue, saturation, lightness) {
+    const amount = saturation * Math.min(lightness, 1 - lightness);
+    const channel = (offset) => {
+      const k = (offset + hue / 30) % 12;
+      const value = lightness - amount * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+      return Math.round(value * 255).toString(16).padStart(2, '0');
+    };
+    return `#${channel(0)}${channel(8)}${channel(4)}`;
+  }
+
+  function hexToRgb(hex) {
+    return [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255);
+  }
+
+  // Sürgüler, seçilen hazır rengin tonundan devam eder.
+  function syncColorRanges() {
+    const [r, g, b] = hexToRgb(state.color);
+    const max = Math.max(r, g, b);
+    const range = max - Math.min(r, g, b);
+
+    if (range > 0.05) {
+      const sector = max === r ? ((g - b) / range) % 6 : (max === g ? (b - r) / range + 2 : (r - g) / range + 4);
+      hueRange.value = String(Math.round((sector * 60 + 360) % 360));
     }
 
-    paletteGrid.replaceChildren(fragment);
+    shadeRange.value = String(Math.round((max - range / 2) * 100));
+    stylePanel.style.setProperty('--hue', hueRange.value);
+  }
+
+  function pickCustomColor() {
+    stylePanel.style.setProperty('--hue', hueRange.value);
+    setColor(hslToHex(Number(hueRange.value), 0.85, Number(shadeRange.value) / 100));
+  }
+
+  function colorName(hex) {
+    return COLORS.find((color) => color.hex === hex)?.name || 'Özel renk';
   }
 
   function updateStyleUI() {
@@ -392,11 +468,12 @@
       button.setAttribute('aria-pressed', String(Number(button.dataset.eraserSize) === state.eraserSize));
     });
 
-    colorDot.style.backgroundColor = state.color;
-    styleSummary.textContent = `${state.colorName} · ${widthLabel()}`;
-    styleBtn.setAttribute('aria-label', `Renk ve kalınlık: ${state.colorName}, ${widthLabel()}`);
+    const penColor = state.colors[state.penKind];
+    toolbar.style.setProperty('--pen', penColor);
+    stylePanel.style.setProperty('--pen', state.color);
+    styleBtn.setAttribute('aria-label', `${state.penKind === 'pen' ? 'Kalem' : 'Fosforlu kalem'}: ${colorName(penColor)}, ${widthLabel()}`);
 
-    paletteGrid.querySelectorAll('.swatch').forEach((swatch) => {
+    document.querySelectorAll('.swatch').forEach((swatch) => {
       swatch.setAttribute('aria-pressed', String(swatch.dataset.color === state.color));
     });
 
@@ -404,13 +481,12 @@
   }
 
   function setColor(hex) {
-    const choice = COLORS.find((color) => color.hex === hex);
-    if (!choice) {
+    if (!/^#[0-9a-f]{6}$/.test(hex)) {
       return;
     }
 
-    state.color = choice.hex;
-    state.colorName = choice.name;
+    state.color = hex;
+    state.colors[state.tool === 'highlighter' ? 'highlighter' : 'pen'] = hex;
     updateStyleUI();
   }
 
@@ -418,12 +494,6 @@
     smoothingToggle.setAttribute('aria-checked', String(state.smoothing));
     flashToggle.setAttribute('aria-checked', String(state.flash));
     pressureToggle.setAttribute('aria-checked', String(state.pressure));
-
-    lockToggle.textContent = state.drawingMode ? 'Kilitle' : 'Kilidi aç';
-    lockToggle.classList.toggle('is-locked', !state.drawingMode);
-    lockHint.textContent = state.drawingMode
-      ? 'Tıklamaları anında alt uygulamaya geçirir; kaplama gizlenmez.'
-      : 'Kilitli. Çizim moduna dönmek için Ctrl+Alt+K kullanın.';
   }
 
   // Page state -------------------------------------------------------------
@@ -446,17 +516,19 @@
     const page = currentPage();
     pageLabel.textContent = `${pageIndex + 1}/${pages.length}`;
     pageMenuBtn.setAttribute('aria-label', `Sayfalar, sayfa ${pageIndex + 1} / ${pages.length}`);
-    pageMenuBtn.title = `Sayfalar · ${pageIndex + 1}/${pages.length}`;
     pagePrev.disabled = pageIndex === 0;
-    pageNext.disabled = pageIndex === pages.length - 1;
-    pageDelete.disabled = pages.length <= 1;
-    pageBackgroundClear.disabled = !page || !page.background;
-    dirtyDot.hidden = !dirty;
+    const isLast = pageIndex === pages.length - 1;
+    pageNext.dataset.new = String(isLast);
+    pageNext.title = isLast ? 'Yeni sayfa (PageDown)' : 'Sonraki sayfa (PageDown)';
+    pageNext.setAttribute('aria-label', isLast ? 'Yeni sayfa' : 'Sonraki sayfa');
 
-    const backgroundLabel = page && page.background
-      ? (page.background.kind === 'screen' ? 'ekran görüntüsü arka planı' : 'görsel arka plan')
-      : 'boş arka plan';
-    pageStatus.textContent = `${pages.length} sayfa · ${pageIndex + 1}. sayfa, ${backgroundLabel} · ${dirty ? 'Kaydedilmemiş değişiklikler' : 'Değişiklik yok'}`;
+    const paperName = page && page.background ? page.background.name : '';
+    paperGrid.querySelectorAll('[data-paper]').forEach((button) => {
+      button.setAttribute('aria-pressed', String((PAPERS[button.dataset.paper] || '') === paperName));
+    });
+
+    pageBackgroundClear.disabled = !page || !page.background;
+    renderPageGrid();
     requestToolbarFit();
   }
 
@@ -650,7 +722,58 @@
       backgroundBusy = false;
       pageCapture.disabled = false;
     }
-  }  function clearPageBackground() {
+  }  function setPaper(type) {
+    if (!PAPERS[type]) {
+      clearPageBackground();
+      return;
+    }
+
+    const paper = document.createElement('canvas');
+    paper.width = Math.round(view.width * view.dpr);
+    paper.height = Math.round(view.height * view.dpr);
+    const paint = paper.getContext('2d');
+    paint.scale(view.dpr, view.dpr);
+    paint.fillStyle = type === 'black' ? '#1f2937' : '#ffffff';
+    paint.fillRect(0, 0, view.width, view.height);
+    paint.strokeStyle = '#bfdbfe';
+    paint.beginPath();
+
+    if (type === 'grid' || type === 'lined') {
+      for (let y = 40; y < view.height; y += 40) {
+        paint.moveTo(0, y + 0.5);
+        paint.lineTo(view.width, y + 0.5);
+      }
+    }
+
+    if (type === 'grid') {
+      for (let x = 40; x < view.width; x += 40) {
+        paint.moveTo(x + 0.5, 0);
+        paint.lineTo(x + 0.5, view.height);
+      }
+    }
+
+    paint.stroke();
+    // Resim, bellekte hazır olan tuvalden çizilir; kayda PNG olarak girer.
+    applyPageBackground(paper.toDataURL('image/png'), PAPERS[type], 'image', paper);
+
+    // Kara tahtada siyah, beyaz kağıtta beyaz kalem görünmez.
+    if (type === 'black' && state.colors.pen === '#18181b') {
+      switchPenColor('#ffffff');
+    } else if (type !== 'black' && state.colors.pen === '#ffffff') {
+      switchPenColor('#18181b');
+    }
+  }
+
+  function switchPenColor(hex) {
+    state.colors.pen = hex;
+    if (state.tool !== 'highlighter') {
+      state.color = hex;
+    }
+    updateStyleUI();
+    syncColorRanges();
+  }
+
+  function clearPageBackground() {
     const page = currentPage();
     if (!page || !page.background) {
       return;
@@ -685,6 +808,11 @@
   }
 
   function nextPage() {
+    if (pageIndex === pages.length - 1) {
+      addBlankPage();
+      return;
+    }
+
     switchPage(pageIndex + 1);
   }
 
@@ -708,9 +836,13 @@
   }
 
   function addBlankPage() {
-    if (insertPage(makePage())) {
-      showToast('Yeni boş sayfa eklendi.', 'success');
+    const page = makePage();
+    const background = currentPage()?.background;
+    if (background && Object.values(PAPERS).includes(background.name)) {
+      page.background = { ...background };
     }
+
+    insertPage(page);
   }
 
   function cloneStroke(item) {
@@ -740,14 +872,11 @@
       ? { ...page.background }
       : null;
 
-    if (insertPage(copy)) {
-      showToast('Sayfa çoğaltıldı.', 'success');
-    }
+    insertPage(copy);
   }
 
-  function deleteCurrentPage() {
-    if (pages.length <= 1) {
-      showToast('Son sayfa silinemez.', 'warning');
+  function deletePage(index) {
+    if (pages.length <= 1 || !pages[index]) {
       return;
     }
 
@@ -755,16 +884,136 @@
       abortStroke();
     }
 
-    const removedIndex = pageIndex;
-    pages.splice(pageIndex, 1);
-    pageIndex = clamp(removedIndex, 0, pages.length - 1);
+    const list = pages;
+    const [removed] = pages.splice(index, 1);
+    if (index < pageIndex || pageIndex === pages.length) {
+      pageIndex -= 1;
+    }
+
+    showChangedPages();
+    showToast(`${index + 1}. sayfa silindi.`, 'info', {
+      label: 'Geri al',
+      run: () => {
+        // Bu arada başka bir proje açıldıysa sayfa oraya eklenmez.
+        if (pages !== list || pages.length >= MAX_PAGES) {
+          return;
+        }
+        if (activePointer !== null) {
+          abortStroke();
+        }
+        pageIndex = Math.min(index, pages.length);
+        pages.splice(pageIndex, 0, removed);
+        showChangedPages();
+      }
+    });
+  }
+
+  function showChangedPages() {
     pendingUndo = null;
     pruneBackgroundCache();
     clearLaserTrail();
     renderPage(currentPage());
     markDirty();
-    updatePageUI();
-    showToast('Sayfa silindi.', 'success');
+  }
+
+  // Sayfa önizlemeleri. Her sayfanın küçük resmi saklanır ve yalnızca sayfa
+  // değişince yeniden çizilir.
+  const THUMB_WIDTH = 288;
+  const thumbs = new WeakMap();
+  const thumbInk = document.createElement('canvas');
+
+  function pageThumb(page) {
+    const width = THUMB_WIDTH;
+    const height = Math.max(1, Math.round(width * view.height / view.width));
+    const background = page.background ? page.background.dataUrl : '';
+    const cached = background ? backgroundCache.get(background) : null;
+    const image = cached && cached.status === 'ready' ? cached.image : null;
+    const old = thumbs.get(page);
+
+    if (old && old.strokes === page.strokes && old.count === page.strokes.length
+      && old.background === background && old.image === image && old.canvas.height === height) {
+      return old.canvas;
+    }
+
+    if (background && !cached) {
+      ensureBackgroundLoaded(background).then((loaded) => {
+        if (loaded) {
+          renderPageGrid();
+        }
+      });
+    }
+
+    // Silgi arka planı silmesin diye çizimler ayrı bir tuvalde hazırlanır.
+    const scale = width / view.width;
+    thumbInk.width = width;
+    thumbInk.height = height;
+    const ink = thumbInk.getContext('2d');
+    ink.setTransform(scale, 0, 0, scale, 0, 0);
+    for (const item of page.strokes) {
+      // İnce çizgiler küçük resimde de görünsün.
+      drawStrokeVector(ink, item.tool === 'eraser' ? item : { ...item, width: item.width * 2 });
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const paint = canvas.getContext('2d');
+    if (image) {
+      const imageWidth = image.naturalWidth || image.width;
+      const imageHeight = image.naturalHeight || image.height;
+      const fit = Math.min(width / imageWidth, height / imageHeight);
+      paint.drawImage(image, (width - imageWidth * fit) / 2, (height - imageHeight * fit) / 2, imageWidth * fit, imageHeight * fit);
+    }
+    paint.drawImage(thumbInk, 0, 0);
+
+    thumbs.set(page, { canvas, strokes: page.strokes, count: page.strokes.length, background, image });
+    return canvas;
+  }
+
+  function renderPageGrid() {
+    if (pagePanel.hidden) {
+      return;
+    }
+
+    const hadFocus = pageGrid.contains(document.activeElement);
+    const cards = pages.map((page, index) => {
+      const card = pageCardTemplate.content.firstElementChild.cloneNode(true);
+      const thumb = card.querySelector('.page-thumb');
+      const copy = card.querySelector('.page-copy');
+      const remove = card.querySelector('.page-remove');
+      const number = index + 1;
+
+      thumb.append(pageThumb(page));
+      thumb.setAttribute('aria-label', `${number}. sayfaya geç`);
+      thumb.setAttribute('aria-pressed', String(index === pageIndex));
+      thumb.addEventListener('click', () => switchPage(index));
+      card.querySelector('.page-number').textContent = String(number);
+      copy.setAttribute('aria-label', `${number}. sayfayı çoğalt`);
+      copy.addEventListener('click', () => {
+        switchPage(index);
+        duplicateCurrentPage();
+      });
+      remove.setAttribute('aria-label', `${number}. sayfayı sil`);
+      remove.disabled = pages.length <= 1;
+      remove.addEventListener('click', () => deletePage(index));
+      return card;
+    });
+
+    const scroll = pageGrid.scrollTop;
+    pageGrid.replaceChildren(...cards, pageAdd);
+    pageGrid.scrollTop = scroll;
+
+    const active = cards[pageIndex];
+    if (active.offsetTop < pageGrid.scrollTop) {
+      pageGrid.scrollTop = active.offsetTop;
+    } else if (active.offsetTop + active.offsetHeight > pageGrid.scrollTop + pageGrid.clientHeight) {
+      pageGrid.scrollTop = active.offsetTop + active.offsetHeight - pageGrid.clientHeight;
+    }
+
+    if (hadFocus) {
+      active.querySelector('.page-thumb').focus({ preventScroll: true });
+    }
+    positionPanel(pagePanel);
   }
 
   // Canvas sizing and rendering -------------------------------------------
@@ -1049,7 +1298,7 @@
     target.lineJoin = 'round';
     target.setLineDash([]);
 
-    if (tool === 'dashed-rect') {
+    if (tool === 'dashed-rect' || tool === 'dashed-line') {
       target.setLineDash([
         Math.max(5, lineWidth * 3),
         Math.max(4, lineWidth * 1.8)
@@ -1058,7 +1307,7 @@
 
     target.beginPath();
 
-    if (tool === 'line' || tool === 'arrow') {
+    if (tool === 'line' || tool === 'dashed-line' || tool === 'arrow') {
       target.moveTo(start.x, start.y);
       target.lineTo(end.x, end.y);
 
@@ -1105,8 +1354,8 @@
 
   function updateHistoryButtons() {
     const page = currentPage();
-    undoBtn.disabled = activePointer !== null || !page || page.undo.length === 0;
-    redoBtn.disabled = activePointer !== null || !page || page.redo.length === 0;
+    undoBtn.disabled = !state.drawingMode || activePointer !== null || !page || page.undo.length === 0;
+    redoBtn.disabled = !state.drawingMode || activePointer !== null || !page || page.redo.length === 0;
   }
 
   function pushUndoSnapshot(page = currentPage()) {
@@ -1196,7 +1445,7 @@
     }
 
     const page = currentPage();
-    if (!page) {
+    if (!page || page.strokes.length === 0) {
       return;
     }
 
@@ -1423,7 +1672,7 @@
 
     const dx = stroke.end.x - stroke.start.x;
     const dy = stroke.end.y - stroke.start.y;
-    const tooSmall = stroke.tool === 'line' || stroke.tool === 'arrow'
+    const tooSmall = stroke.tool === 'line' || stroke.tool === 'dashed-line' || stroke.tool === 'arrow'
       ? Math.hypot(dx, dy) < 2
       : Math.abs(dx) < 2 || Math.abs(dy) < 2;
 
@@ -1528,7 +1777,6 @@
 
     if (isAnyPanelOpen()) {
       closePanels(false);
-      return;
     }
 
     const point = pointFromEvent(event);
@@ -1642,46 +1890,36 @@
       return false;
     }
 
-    const passes = [
-      { width: 17, alpha: 0.16, blur: 22 },
-      { width: 8.5, alpha: 0.4, blur: 12 },
-      { width: 3.2, alpha: 0.96, blur: 0 }
-    ];
-
     laserCtx.save();
-    laserCtx.lineCap = 'round';
+    // Yuvarlak uçlar parçaların birleştiği yerde koyu nokta bırakır.
+    laserCtx.lineCap = 'butt';
     laserCtx.lineJoin = 'round';
     laserCtx.strokeStyle = '#ff1f3d';
     laserCtx.fillStyle = '#ff5a6e';
-    laserCtx.shadowColor = '#ff1f3d';
 
-    for (const pass of passes) {
-      laserCtx.shadowBlur = pass.blur;
+    // Bulanık gölge her karede ekran kartını yoruyordu; parlaklık üst üste
+    // saydam çizgilerle, iz de en fazla LASER_PIECES parçada çizilir.
+    const step = Math.max(1, Math.ceil((alive.length - 1) / LASER_PIECES));
 
-      for (let index = 1; index < alive.length; index += 1) {
-        const previous = alive[index - 1];
-        const current = alive[index];
-        const life = clamp(1 - (now - current.t) / LASER_LIFETIME_MS, 0, 1);
-        if (life <= 0) {
-          continue;
-        }
-
+    for (const pass of LASER_PASSES) {
+      for (let from = 0; from < alive.length - 1; from += step) {
+        const to = Math.min(from + step, alive.length - 1);
+        const life = clamp(1 - (now - alive[to].t) / LASER_LIFETIME_MS, 0, 1);
         laserCtx.globalAlpha = life * pass.alpha;
         laserCtx.lineWidth = Math.max(0.4, pass.width * (0.45 + life * 0.55));
         laserCtx.beginPath();
-        laserCtx.moveTo(previous.x, previous.y);
-        laserCtx.lineTo(current.x, current.y);
+        laserCtx.moveTo(alive[from].x, alive[from].y);
+        for (let index = from + 1; index <= to; index += 1) {
+          laserCtx.lineTo(alive[index].x, alive[index].y);
+        }
         laserCtx.stroke();
       }
 
       const head = alive[alive.length - 1];
-      const headLife = clamp(1 - (now - head.t) / LASER_LIFETIME_MS, 0, 1);
-      if (headLife > 0) {
-        laserCtx.globalAlpha = headLife * pass.alpha;
-        laserCtx.beginPath();
-        laserCtx.arc(head.x, head.y, Math.max(1, pass.width * 0.34), 0, Math.PI * 2);
-        laserCtx.fill();
-      }
+      laserCtx.globalAlpha = clamp(1 - (now - head.t) / LASER_LIFETIME_MS, 0, 1) * pass.alpha;
+      laserCtx.beginPath();
+      laserCtx.arc(head.x, head.y, Math.max(1, pass.width * 0.34), 0, Math.PI * 2);
+      laserCtx.fill();
     }
 
     laserCtx.restore();
@@ -1751,17 +1989,11 @@
     const anchorRect = anchor.getBoundingClientRect();
     const panelRect = panel.getBoundingClientRect();
     const margin = 8;
-
-    const left = clamp(
-      anchorRect.left,
-      margin,
-      Math.max(margin, window.innerWidth - panelRect.width - margin)
-    );
-
-    let top = anchorRect.bottom + 8;
-    if (top + panelRect.height > window.innerHeight - margin) {
-      top = Math.max(margin, anchorRect.top - panelRect.height - 8);
-    }
+    const barRect = toolbar.getBoundingClientRect();
+    const opensRight = barRect.left + barRect.width / 2 < window.innerWidth / 2;
+    const left = opensRight ? barRect.right + 8 : barRect.left - panelRect.width - 8;
+    const middle = anchorRect.top + anchorRect.height / 2;
+    const top = clamp(middle - 60, margin, window.innerHeight - panelRect.height - margin);
 
     panel.style.left = `${left}px`;
     panel.style.top = `${top}px`;
@@ -1776,6 +2008,7 @@
   }
 
   function openPanel(panel) {
+    syncColorRanges();
     closePanels(false);
     panel.hidden = false;
 
@@ -1784,12 +2017,12 @@
       anchor.setAttribute('aria-expanded', 'true');
     }
 
+    if (panel === pagePanel) {
+      renderPageGrid();
+    }
     positionPanel(panel);
 
-    const focusTarget = panel.querySelector('.panel-head .icon-btn');
-    if (focusTarget instanceof HTMLElement) {
-      focusTarget.focus({ preventScroll: true });
-    }
+    panel.focus({ preventScroll: true });
   }
 
   function togglePanel(panel) {
@@ -1806,14 +2039,33 @@
     return SHAPE_LABELS[tool] || 'Şekiller';
   }
 
+  // Bir menü düğmesi: aracı seçer ve seçeneklerini yanında açar.
+  function pickTool(tool, panel) {
+    const wasOpen = !panel.hidden;
+    setTool(tool);
+    if (!wasOpen) {
+      openPanel(panel);
+    }
+  }
+
+  function updateToolbarUI() {
+    const drawing = state.drawingMode;
+    const isShape = SHAPE_TOOLS.has(state.tool);
+    handBtn.setAttribute('aria-pressed', String(!drawing));
+    styleBtn.setAttribute('aria-pressed', String(drawing && (state.tool === 'pen' || state.tool === 'highlighter')));
+    eraserBtn.setAttribute('aria-pressed', String(drawing && state.tool === 'eraser'));
+    shapeBtn.setAttribute('aria-pressed', String(drawing && isShape));
+    styleBtn.dataset.kind = state.penKind;
+    stylePanel.dataset.kind = state.penKind;
+  }
+
   function updateShapeUI() {
     shapeGrid.querySelectorAll('[data-shape]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.shape === state.tool));
     });
 
     const isShape = SHAPE_TOOLS.has(state.tool);
-    shapeBtn.setAttribute('aria-pressed', String(isShape));
-    shapeBtnLabel.textContent = isShape ? shapeLabel(state.tool) : 'Şekiller';
+    updateToolbarUI();
     shapeBtn.title = isShape
       ? `${shapeLabel(state.tool)} (${SHAPE_SHORTCUTS[state.tool]}) · Şekil menüsü`
       : 'Şekiller (L)';
@@ -1831,13 +2083,27 @@
 
     state.tool = tool;
 
+    if (tool === 'pen' || tool === 'highlighter') {
+      state.penKind = tool;
+    }
+
+    if (tool === 'highlighter') {
+      state.color = state.colors.highlighter;
+    } else if (tool === 'pen' || SHAPE_TOOLS.has(tool)) {
+      state.color = state.colors.pen;
+    }
+
+    if (!state.drawingMode) {
+      setLocked(false);
+    }
+
     document.querySelectorAll('[data-tool]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.tool === tool));
     });
 
     updateShapeUI();
     stage.dataset.tool = tool;
-    updateBrushCursor();
+    updateStyleUI();
   }
 
   function updateBrushCursor() {
@@ -1960,6 +2226,10 @@
   }
 
   function toggleCurtain() {
+    if (!state.drawingMode) {
+      setLocked(false);
+    }
+
     if (state.curtain) {
       closeCurtain(false);
     } else {
@@ -2101,13 +2371,13 @@
     const rect = toolbar.getBoundingClientRect();
     const width = toolbar.offsetWidth;
     const height = toolbar.offsetHeight;
-    const stripHeight = toolStrip.clientHeight;
+    const stripHeight = toolStrip.clientHeight - PAGE_BUTTON_SPACE;
     let left = rect.left;
 
     if (toolbar.dataset.dock === 'left') {
-      left = 10;
+      left = 14;
     } else if (toolbar.dataset.dock === 'right') {
-      left = window.innerWidth - width - 10;
+      left = window.innerWidth - width - 14;
     }
 
     left = clamp(left, 4, Math.max(4, window.innerWidth - width - 4));
@@ -2164,7 +2434,7 @@
 
     const width = toolbar.offsetWidth;
     const height = toolbar.offsetHeight;
-    const stripHeight = toolStrip.clientHeight;
+    const stripHeight = toolStrip.clientHeight - PAGE_BUTTON_SPACE;
     const left = clamp(
       toolbarDrag.baseLeft + event.clientX - toolbarDrag.startX,
       4,
@@ -2212,34 +2482,52 @@
     keepToolbarInStrip();
   }
 
-  function setCollapsed(collapsed) {
-    toolbar.dataset.collapsed = String(collapsed);
-    collapseBtn.setAttribute('aria-expanded', String(!collapsed));
-    collapseBtn.setAttribute('aria-label', collapsed ? 'Araç çubuğunu genişlet' : 'Araç çubuğunu daralt');
-    collapseBtn.title = collapsed ? 'Genişlet' : 'Daralt';
-    closePanels(false);
+  // El modunda pencere yalnızca bu alanlarda vardır; ekranın kalanı alttaki
+  // uygulamaya aittir. Dokunmatikte de çalışır.
+  let sentRegions = '';
+  let windowTop = window.screenY;
 
-    window.requestAnimationFrame(() => {
+  // Linux'ta el moduna geçince pencere panelin altına iner; menü ekrandaki
+  // yerinde kalsın.
+  function keepToolbarOnScreen() {
+    const moved = window.screenY - windowTop;
+    if (moved !== 0 && !toolbarDrag) {
+      windowTop = window.screenY;
+      toolbar.style.top = `${toolbar.getBoundingClientRect().top - moved}px`;
       keepToolbarInStrip();
-    });
+      positionOpenPanels();
+    }
   }
 
-  function toggleSection(section) {
-    const collapsed = section.dataset.collapsed !== 'true';
-    section.dataset.collapsed = String(collapsed);
-    closePanels(false);
+  function syncMenuRegions() {
+    keepToolbarOnScreen();
+    positionToasts();
 
-    const toggle = section.querySelector('[data-section-toggle]');
-    if (toggle) {
-      toggle.setAttribute('aria-expanded', String(!collapsed));
-      const label = SECTION_LABELS[section.dataset.section] || 'bölüm';
-      toggle.title = collapsed ? `${label} bölümünü genişlet` : `${label} bölümünü daralt`;
-      toggle.setAttribute('aria-label', toggle.title);
+    if (state.drawingMode || !bridge || typeof bridge.setMenuRegions !== 'function') {
+      sentRegions = '';
+      return;
     }
 
-    window.requestAnimationFrame(() => {
-      keepToolbarInStrip();
-    });
+    let regions;
+    if (toolbarDrag) {
+      regions = [{ x: 0, y: 0, width: window.innerWidth, height: window.innerHeight }];
+    } else {
+      const parts = [toolbar, ...panelAnchors.keys(), ...toastRegion.children];
+      regions = parts.map((part) => part.getBoundingClientRect())
+        .filter((rect) => rect.width > 0 && rect.height > 0)
+        .map((rect) => ({
+          x: Math.max(0, Math.floor(rect.left) - 3),
+          y: Math.max(0, Math.floor(rect.top) - 3),
+          width: Math.ceil(rect.width) + 6,
+          height: Math.ceil(rect.height) + 6
+        }));
+    }
+
+    const key = JSON.stringify(regions);
+    if (key !== sentRegions) {
+      sentRegions = key;
+      bridge.setMenuRegions(regions);
+    }
   }
 
   // Drawing mode -----------------------------------------------------------
@@ -2248,11 +2536,9 @@
     document.body.classList.toggle('is-drawing', state.drawingMode);
     document.body.classList.toggle('is-click-through', !state.drawingMode);
 
-    modeStatus.dataset.on = String(state.drawingMode);
-    modeText.textContent = state.drawingMode ? 'Çizim' : 'Tıklama geçir';
-    modeStatus.title = state.drawingMode
-      ? 'Çizim modu açık · Ctrl+Alt+K ile tıklamayı geçir'
-      : 'Tıklama geçir modu · Ctrl+Alt+K ile çizime dön';
+    updateToolbarUI();
+    updateHistoryButtons();
+    clearBtn.disabled = !state.drawingMode;
 
     if (!state.drawingMode) {
       brushCursor.hidden = true;
@@ -2265,9 +2551,8 @@
 
     updateSettingsUI();
     updateBrushCursor();
-    window.requestAnimationFrame(() => {
-      keepToolbarInStrip();
-    });
+    keepToolbarInStrip();
+    syncMenuRegions();
   }
 
   function setLocked(locked) {
@@ -2277,7 +2562,7 @@
 
     bridge.setDrawingMode(!locked).catch((error) => {
       console.warn('[Fatih Kalem] Kilit durumu değiştirilemedi.', error);
-      showToast('Kilit durumu değiştirilemedi.', 'error');
+      showToast('El moduna geçilemedi.', 'error');
     });
   }
 
@@ -2293,29 +2578,6 @@
       }
     }).catch((error) => {
       console.warn('[Fatih Kalem] Başlangıç durumu okunamadı.', error);
-    });
-  }
-
-  function handleConfirmClose(request) {
-    if (!bridge || typeof bridge.respondToClose !== 'function') {
-      return;
-    }
-
-    const requestId = Number(request && request.requestId);
-    if (!Number.isFinite(requestId)) {
-      return;
-    }
-
-    if (activePointer !== null) {
-      abortStroke();
-    }
-
-    requestUnsavedConfirmation({
-      description: 'Kapatmadan önce kaydedilmemiş değişikliklerinizi kaydetmek ister misiniz?',
-      saveLabel: 'Kaydet ve çık',
-      discardLabel: 'Kaydetmeden çık',
-      onDiscard: () => bridge.respondToClose(requestId, true),
-      onCancel: () => bridge.respondToClose(requestId, false)
     });
   }
 
@@ -2337,10 +2599,6 @@
           brushCursor.hidden = true;
         }
       });
-    }
-
-    if (typeof bridge.onConfirmClose === 'function') {
-      bridge.onConfirmClose(handleConfirmClose);
     }
   }
 
@@ -2856,102 +3114,7 @@
     }
 
     closePanels(false);
-    requestUnsavedConfirmation({
-      description: 'Mevcut sayfalar kaydedilmedi. Projeyi açmadan önce değişiklikleri kaydetmek ister misiniz?',
-      saveLabel: 'Kaydet ve aç',
-      discardLabel: 'Kaydetmeden aç',
-      onDiscard: () => {
-        openProjectFile();
-      },
-      onCancel: () => {}
-    });
-  }
-
-  // Unsaved-changes confirmation ------------------------------------------
-
-  function requestUnsavedConfirmation(options) {
-    if (!dirty) {
-      options.onDiscard();
-      return;
-    }
-
-    if (clearDialog.open) {
-      clearDialog.close();
-    }
-
-    if (unsavedDialog.open) {
-      const previous = unsavedContext;
-      unsavedContext = null;
-      unsavedDialog.close();
-      if (previous && typeof previous.onCancel === 'function') {
-        previous.onCancel();
-      }
-    }
-
-    unsavedContext = options;
-    unsavedDesc.textContent = options.description;
-    unsavedSave.textContent = options.saveLabel || 'Kaydet';
-    unsavedDiscard.textContent = options.discardLabel || 'Kaydetmeden devam';
-
-    unsavedDialog.showModal();
-    unsavedCancel.focus({ preventScroll: true });
-  }
-
-  function cancelUnsavedConfirmation() {
-    const context = unsavedContext;
-    unsavedContext = null;
-
-    if (unsavedDialog.open) {
-      unsavedDialog.close();
-    }
-
-    if (context && typeof context.onCancel === 'function') {
-      context.onCancel();
-    }
-  }
-
-  function discardUnsavedChanges() {
-    const context = unsavedContext;
-    unsavedContext = null;
-
-    if (unsavedDialog.open) {
-      unsavedDialog.close();
-    }
-
-    if (context && typeof context.onDiscard === 'function') {
-      context.onDiscard();
-    }
-  }
-
-  async function saveUnsavedChanges() {
-    const context = unsavedContext;
-    if (!context || projectBusy) {
-      return;
-    }
-
-    unsavedSave.disabled = true;
-    unsavedDiscard.disabled = true;
-    unsavedCancel.disabled = true;
-
-    const saved = await saveProject();
-
-    unsavedSave.disabled = false;
-    unsavedDiscard.disabled = false;
-    unsavedCancel.disabled = false;
-
-    unsavedContext = null;
-
-    if (unsavedDialog.open) {
-      unsavedDialog.close();
-    }
-
-    if (saved) {
-      if (typeof context.onDiscard === 'function') {
-        context.onDiscard();
-      }
-    } else if (typeof context.onCancel === 'function') {
-      context.onCancel();
-    }
+    openProjectFile();
   }
 
   // Screen recording ------------------------------------------------------
@@ -2975,7 +3138,7 @@
   function updateRecordingUI(active, busy = false) {
     recordBtn.setAttribute('aria-pressed', String(active));
     recordBtn.disabled = busy;
-    recordLabel.textContent = active ? 'Durdur' : (busy ? 'Kaydediliyor' : 'Kaydet');
+    recordLabel.textContent = active ? 'Kaydı durdur' : (busy ? 'Kaydediliyor' : 'Ekran kaydı');
     recordBtn.title = active
       ? 'Kaydı durdur'
       : 'Ekran kaydı başlat (en fazla 10 dakika)';
@@ -3232,27 +3395,9 @@
     }
   }
 
-  // Clear dialog and keyboard ---------------------------------------------
-
-  function openClearDialog() {
-    if (clearDialog.open || unsavedDialog.open) {
-      return;
-    }
-
-    if (activePointer !== null) {
-      abortStroke();
-    }
-
-    closePanels(false);
-    clearDialog.showModal();
-    clearCancel.focus({ preventScroll: true });
-  }
+  // Keyboard ---------------------------------------------------------------
 
   function handleGlobalKeydown(event) {
-    if (unsavedDialog.open || clearDialog.open) {
-      return;
-    }
-
     if (event.key === 'Escape') {
       let handled = false;
 
@@ -3370,7 +3515,13 @@
   // Event wiring -----------------------------------------------------------
 
   for (const button of document.querySelectorAll('[data-tool]')) {
-    button.addEventListener('click', () => setTool(button.dataset.tool || ''));
+    button.addEventListener('click', () => {
+      const tool = button.dataset.tool || '';
+      setTool(tool);
+      if (stylePanel.contains(button)) {
+        openPanel(stylePanel);
+      }
+    });
   }
 
   shapeGrid.addEventListener('click', (event) => {
@@ -3424,23 +3575,38 @@
     updateStyleUI();
   });
 
-  paletteGrid.addEventListener('click', (event) => {
-    const swatch = event.target instanceof Element
-      ? event.target.closest('button[data-color]')
+  hueRange.addEventListener('input', pickCustomColor);
+  shadeRange.addEventListener('input', pickCustomColor);
+
+  paperGrid.addEventListener('click', (event) => {
+    const button = event.target instanceof Element
+      ? event.target.closest('button[data-paper]')
       : null;
 
-    if (swatch) {
-      setColor(swatch.dataset.color || '');
+    if (button) {
+      closePanels(false);
+      setPaper(button.dataset.paper);
     }
   });
 
-  styleBtn.addEventListener('click', () => togglePanel(stylePanel));
-  shapeBtn.addEventListener('click', () => togglePanel(shapePanel));
+  paperImage.addEventListener('click', () => {
+    closePanels(false);
+    loadImageBackground();
+  });
+
+  handBtn.addEventListener('click', () => {
+    closePanels(false);
+    setLocked(state.drawingMode);
+  });
+  closeBtn.addEventListener('click', () => bridge?.quit());
+  styleBtn.addEventListener('click', () => pickTool(state.penKind, stylePanel));
+  eraserBtn.addEventListener('click', () => pickTool('eraser', eraserPanel));
+  shapeBtn.addEventListener('click', () => {
+    pickTool(SHAPE_TOOLS.has(state.tool) ? state.tool : 'line', shapePanel);
+  });
   pageMenuBtn.addEventListener('click', () => togglePanel(pagePanel));
   settingsBtn.addEventListener('click', () => togglePanel(settingsPanel));
 
-  styleClose.addEventListener('click', () => closePanels(true));
-  shapeClose.addEventListener('click', () => closePanels(true));
   pageClose.addEventListener('click', () => closePanels(true));
   settingsClose.addEventListener('click', () => closePanels(true));
 
@@ -3450,7 +3616,7 @@
     }
 
     const target = event.target;
-    if (!(target instanceof Node)) {
+    if (!(target instanceof Node) || toastRegion.contains(target)) {
       return;
     }
 
@@ -3478,49 +3644,33 @@
     updateSettingsUI();
   });
 
-  lockToggle.addEventListener('click', () => {
-    if (!state.drawingMode) {
-      setLocked(false);
-      return;
-    }
-
-    showToast('Kilitlendi. Açmak için Ctrl+Alt+K.', 'info');
-    setLocked(true);
-  });
-
   pagePrev.addEventListener('click', previousPage);
   pageNext.addEventListener('click', nextPage);
   pageAdd.addEventListener('click', addBlankPage);
   pageImage.addEventListener('click', loadImageBackground);
   pageCapture.addEventListener('click', capturePageBackground);
   pageBackgroundClear.addEventListener('click', clearPageBackground);
-  pageDuplicate.addEventListener('click', duplicateCurrentPage);
-  pageDelete.addEventListener('click', deleteCurrentPage);
   projectSave.addEventListener('click', saveProject);
   projectOpen.addEventListener('click', requestOpenProject);
 
   undoBtn.addEventListener('click', undo);
   redoBtn.addEventListener('click', redo);
-  clearBtn.addEventListener('click', openClearDialog);
-  exportBtn.addEventListener('click', exportPng);
+  clearBtn.addEventListener('click', () => {
+    closePanels(false);
+    clearAllDrawings();
+  });
+  exportBtn.addEventListener('click', () => {
+    closePanels(false);
+    exportPng();
+  });
   curtainBtn.addEventListener('click', toggleCurtain);
-  recordBtn.addEventListener('click', toggleRecording);
+  recordBtn.addEventListener('click', () => {
+    closePanels(false);
+    toggleRecording();
+  });
 
   dockLeft.addEventListener('click', () => setDock('left'));
   dockRight.addEventListener('click', () => setDock('right'));
-
-  collapseBtn.addEventListener('click', () => {
-    setCollapsed(toolbar.dataset.collapsed !== 'true');
-  });
-
-  for (const toggle of document.querySelectorAll('[data-section-toggle]')) {
-    toggle.addEventListener('click', () => {
-      const section = toggle.closest('.tool-section');
-      if (section) {
-        toggleSection(section);
-      }
-    });
-  }
 
   toolbarGrip.addEventListener('pointerdown', beginToolbarDrag);
   toolbarGrip.addEventListener('pointermove', moveToolbar);
@@ -3543,44 +3693,6 @@
     brushCursor.hidden = true;
   });
 
-  clearCancel.addEventListener('click', () => {
-    clearDialog.close();
-  });
-
-  clearConfirm.addEventListener('click', () => {
-    clearAllDrawings();
-    clearDialog.close();
-    showToast('Sayfa temizlendi. Geri almak için Ctrl+Z.', 'success');
-  });
-
-  clearDialog.addEventListener('close', () => {
-    if (clearBtn.isConnected) {
-      clearBtn.focus({ preventScroll: true });
-    }
-  });
-
-  clearDialog.addEventListener('cancel', (event) => {
-    event.preventDefault();
-    clearDialog.close();
-  });
-
-  unsavedCancel.addEventListener('click', cancelUnsavedConfirmation);
-  unsavedDiscard.addEventListener('click', discardUnsavedChanges);
-  unsavedSave.addEventListener('click', saveUnsavedChanges);
-
-  unsavedDialog.addEventListener('cancel', (event) => {
-    event.preventDefault();
-    cancelUnsavedConfirmation();
-  });
-
-  unsavedDialog.addEventListener('close', () => {
-    if (!unsavedContext) {
-      unsavedSave.disabled = false;
-      unsavedDiscard.disabled = false;
-      unsavedCancel.disabled = false;
-    }
-  });
-
   window.addEventListener('keydown', handleGlobalKeydown);
   window.addEventListener('resize', scheduleFit);
   window.addEventListener('blur', () => {
@@ -3591,18 +3703,11 @@
     }
   });
 
-  window.addEventListener('beforeunload', (event) => {
-    if (!dirty) {
-      return;
-    }
-
-    event.preventDefault();
-    event.returnValue = '';
-  });
-
   // Boot -------------------------------------------------------------------
 
-  buildPalette();
+  buildSwatches(paletteGrid, COLORS);
+  buildSwatches(shapeColors, COLORS.slice(0, 6));
+  syncColorRanges();
   updateStyleUI();
   updateSettingsUI();
   updatePageUI();
@@ -3613,11 +3718,12 @@
   loadBridgeState();
   fitCanvases();
   applyDrawingModeUI();
+  toolbar.style.top = `${Math.round((window.innerHeight - toolbar.offsetHeight) / 2)}px`;
   keepToolbarInStrip();
+  window.setInterval(syncMenuRegions, 100);
 
   window.requestAnimationFrame(() => {
     fitCanvases();
     keepToolbarInStrip();
-    showToast('Çizim modu açık. Tıklamayı geçirmek için Ctrl+Alt+K.', 'info');
   });
 })();

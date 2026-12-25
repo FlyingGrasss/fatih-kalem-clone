@@ -8,238 +8,47 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="is-drawing">
+  <!-- Simgeler: Lucide (lucide-react), ISC lisansı, © Lucide Contributors. "npm run icons" ile çizilir. -->
   <header id="toolStrip" class="tool-strip">
-    <div id="toolbar" class="toolbar" role="toolbar" aria-label="Çizim araçları" aria-orientation="horizontal" data-dock="left" data-collapsed="false">
-      <button type="button" id="toolbarGrip" class="toolbar-grip" title="Sürükleyerek taşı" aria-label="Araç çubuğunu taşı">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <circle cx="8" cy="7" r="1.2"></circle>
-          <circle cx="16" cy="7" r="1.2"></circle>
-          <circle cx="8" cy="12" r="1.2"></circle>
-          <circle cx="16" cy="12" r="1.2"></circle>
-          <circle cx="8" cy="17" r="1.2"></circle>
-          <circle cx="16" cy="17" r="1.2"></circle>
-        </svg>
+    <div id="toolbar" class="toolbar" role="toolbar" aria-label="Çizim araçları" aria-orientation="vertical" data-dock="left">
+      <button type="button" id="toolbarGrip" class="toolbar-grip" title="Sürükleyerek taşı" aria-label="Fatih Kalem menüsünü taşı">
+        <svg data-lucide="GripHorizontal" class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="1"></circle><circle cx="19" cy="9" r="1"></circle><circle cx="5" cy="9" r="1"></circle><circle cx="12" cy="15" r="1"></circle><circle cx="19" cy="15" r="1"></circle><circle cx="5" cy="15" r="1"></circle></svg>
       </button>
 
-      <div id="modeStatus" class="mode-status" data-on="true" role="status" aria-live="polite" title="Çizim modu açık · Ctrl+Alt+K ile tıklamayı geçir">
-        <span id="modeDot" class="mode-dot" aria-hidden="true"></span>
-        <span id="modeText">Çizim</span>
-      </div>
+      <button type="button" id="handBtn" class="bar-btn" aria-pressed="false" aria-label="El: ekranı kullan" title="El · Ekranı kullan (Ctrl+Alt+K)"><svg data-lucide="Pointer" class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 14a8 8 0 0 1-8 8"></path><path d="M18 11v-1a2 2 0 0 0-2-2 2 2 0 0 0-2 2"></path><path d="M14 10V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1"></path><path d="M10 9.5V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v10"></path><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg></button>
 
-      <div id="toolbarMain" class="toolbar-main">
-        <div class="tool-section" data-section="draw" data-collapsed="false">
-          <button type="button" class="section-toggle" data-section-toggle aria-expanded="true" aria-controls="sectionDrawBody" aria-label="Çizim araçları bölümünü daralt" title="Bölümü daralt">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M15 6l-6 6 6 6"></path>
-            </svg>
-          </button>
-          <div id="sectionDrawBody" class="section-body">
-            <button type="button" class="tool-btn" data-tool="pen" aria-pressed="true" title="Kalem (P)">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 19l1.4-4.7L16.8 3.9a2.1 2.1 0 0 1 3 0l.3.3a2.1 2.1 0 0 1 0 3L9.7 17.6 5 19Z"></path>
-                <path d="M14.5 6.2l3.3 3.3"></path>
-              </svg>
-              <span>Kalem</span>
-            </button>
+      <button type="button" id="styleBtn" class="bar-btn" data-kind="pen" aria-pressed="true" aria-haspopup="dialog" aria-expanded="false" aria-controls="stylePanel" title="Kalem ve renk (P)">
+        <svg data-lucide="Pen" class="glyph kind-pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></svg>
+        <svg data-lucide="Highlighter" class="glyph kind-highlighter" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"></path><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path></svg>
+        <span class="ink-bar" aria-hidden="true"></span>
+      </button>
 
-            <button type="button" class="tool-btn" data-tool="highlighter" aria-pressed="false" title="Fosforlu kalem (H)">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14.6 4.2l5.2 5.2-8.2 8.2H6.4v-5.2l8.2-8.2Z"></path>
-                <path d="M12.8 6l5.2 5.2"></path>
-                <path d="M4 20h8"></path>
-              </svg>
-              <span>Fosforlu</span>
-            </button>
+      <button type="button" id="eraserBtn" class="bar-btn" aria-pressed="false" aria-haspopup="dialog" aria-expanded="false" aria-controls="eraserPanel" aria-label="Silgi" title="Silgi (E)"><svg data-lucide="Eraser" class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"></path><path d="m5.082 11.09 8.828 8.828"></path></svg></button>
 
-            <button type="button" class="tool-btn" data-tool="eraser" aria-pressed="false" title="Silgi (E) · Başlangıç noktası silinmez">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 16.8l7.6-7.6a2 2 0 0 1 2.8 0l2.6 2.6a2 2 0 0 1 0 2.8L12.6 19H8l-4-4Z"></path>
-                <path d="M9.4 11.4l5.6 5.6"></path>
-                <path d="M9 20h11"></path>
-              </svg>
-              <span>Silgi</span>
-            </button>
+      <button type="button" id="shapeBtn" class="bar-btn" aria-pressed="false" aria-haspopup="dialog" aria-expanded="false" aria-controls="shapePanel" aria-label="Şekiller ve arka plan" title="Şekiller (L)"><svg data-lucide="Shapes" class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"></path><rect x="3" y="14" width="7" height="7" rx="1"></rect><circle cx="17.5" cy="17.5" r="3.5"></circle></svg></button>
 
-            <button type="button" class="tool-btn" data-tool="laser" aria-pressed="false" title="Lazer gösterici (G) · Kalıcı değildir">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M12 3v4M12 17v4M3 12h4M17 12h4"></path>
-              </svg>
-              <span>Lazer</span>
-            </button>
-          </div>
-        </div>
+      <span class="bar-line" aria-hidden="true"></span>
 
-        <span class="toolbar-sep" aria-hidden="true"></span>
+      <button type="button" id="undoBtn" class="bar-btn is-action" aria-label="Geri al" title="Geri al (U / Ctrl+Z)" disabled><svg data-lucide="Undo2" class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"></path></svg></button>
+      <button type="button" id="redoBtn" class="bar-btn is-action" aria-label="Yinele" title="Yinele (Ctrl+Y)" disabled><svg data-lucide="Redo2" class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"></path><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"></path></svg></button>
+      <button type="button" id="clearBtn" class="bar-btn is-action is-close" aria-label="Sayfayı temizle" title="Bu sayfayı temizle"><svg data-lucide="Trash2" class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
 
-        <div class="tool-section" data-section="shapes" data-collapsed="false">
-          <button type="button" class="section-toggle" data-section-toggle aria-expanded="true" aria-controls="sectionShapeBody" aria-label="Şekil araçları bölümünü daralt" title="Bölümü daralt">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M15 6l-6 6 6 6"></path>
-            </svg>
-          </button>
-          <div id="sectionShapeBody" class="section-body">
-            <button type="button" id="shapeBtn" class="tool-btn shape-trigger" aria-pressed="false" aria-haspopup="dialog" aria-expanded="false" aria-controls="shapePanel" title="Şekiller (L)">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 17L17 4"></path>
-                <rect x="4" y="12" width="7" height="7" rx="1"></rect>
-                <circle cx="17.5" cy="16.5" r="3.5"></circle>
-              </svg>
-              <span id="shapeBtnLabel">Şekiller</span>
-            </button>
-          </div>
-        </div>
+      <span class="bar-line" aria-hidden="true"></span>
 
-        <span class="toolbar-sep" aria-hidden="true"></span>
+      <button type="button" id="settingsBtn" class="bar-btn is-small" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel" aria-label="Ayarlar ve araçlar" title="Ayarlar ve araçlar">
+        <svg data-lucide="Settings" class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      </button>
+      <button type="button" id="closeBtn" class="bar-btn is-small is-close" aria-label="Fatih Kalem'i kapat" title="Kapat (Ctrl+Alt+Q)"><svg data-lucide="X" class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
 
-        <div class="tool-section" data-section="pages" data-collapsed="false">
-          <button type="button" class="section-toggle" data-section-toggle aria-expanded="true" aria-controls="sectionPageBody" aria-label="Sayfa araçları bölümünü daralt" title="Bölümü daralt">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M15 6l-6 6 6 6"></path>
-            </svg>
-          </button>
-          <div id="sectionPageBody" class="section-body page-controls">
-            <button type="button" id="pagePrev" class="icon-btn page-arrow" aria-label="Önceki sayfa" title="Önceki sayfa (PageUp)" disabled>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M15 6l-6 6 6 6"></path>
-              </svg>
-            </button>
-
-            <button type="button" id="pageMenuBtn" class="page-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="pagePanel" title="Sayfalar" aria-label="Sayfalar, sayfa 1 / 1">
-              <span class="page-btn-label">Sayfa</span>
-              <span id="pageLabel" class="page-btn-count">1/1</span>
-              <span id="dirtyDot" class="dirty-dot" aria-hidden="true" hidden></span>
-            </button>
-
-            <button type="button" id="pageNext" class="icon-btn page-arrow" aria-label="Sonraki sayfa" title="Sonraki sayfa (PageDown)" disabled>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 6l6 6-6 6"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <span class="toolbar-sep" aria-hidden="true"></span>
-
-        <button type="button" id="styleBtn" class="style-btn" aria-expanded="false" aria-controls="stylePanel" title="Renk ve kalınlık">
-          <span id="colorDot" class="color-dot" aria-hidden="true"></span>
-          <span class="style-copy">
-            <span class="style-label">Renk</span>
-            <span id="styleSummary" class="style-meta">Siyah · Orta</span>
-          </span>
-        </button>
-
-        <span class="toolbar-sep" aria-hidden="true"></span>
-
-        <div class="tool-section" data-section="history" data-collapsed="false">
-          <button type="button" class="section-toggle" data-section-toggle aria-expanded="true" aria-controls="sectionHistoryBody" aria-label="Geçmiş bölümünü daralt" title="Bölümü daralt">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M15 6l-6 6 6 6"></path>
-            </svg>
-          </button>
-          <div id="sectionHistoryBody" class="section-body">
-            <button type="button" id="undoBtn" class="tool-btn" title="Geri al (U / Ctrl+Z)" disabled>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 14L4 9l5-5"></path>
-                <path d="M4 9h10a6 6 0 0 1 6 6v2"></path>
-              </svg>
-              <span>Geri</span>
-            </button>
-
-            <button type="button" id="redoBtn" class="tool-btn" title="Yinele (Ctrl+Y)" disabled>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M15 14l5-5-5-5"></path>
-                <path d="M20 9H10a6 6 0 0 0-6 6v2"></path>
-              </svg>
-              <span>Yinele</span>
-            </button>
-          </div>
-        </div>
-
-        <span class="toolbar-sep" aria-hidden="true"></span>
-
-        <div class="tool-section" data-section="actions" data-collapsed="false">
-          <button type="button" class="section-toggle" data-section-toggle aria-expanded="true" aria-controls="sectionActionBody" aria-label="İşlemler bölümünü daralt" title="Bölümü daralt">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M15 6l-6 6 6 6"></path>
-            </svg>
-          </button>
-          <div id="sectionActionBody" class="section-body">
-            <button type="button" id="curtainBtn" class="tool-btn" aria-pressed="false" title="Perdele (Space)">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect>
-                <rect x="7.5" y="8.5" width="9" height="7" rx="1.5" stroke-dasharray="2 2"></rect>
-              </svg>
-              <span>Perdele</span>
-            </button>
-
-            <button type="button" id="clearBtn" class="tool-btn is-danger" title="Bu sayfayı temizle">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 7h16"></path>
-                <path d="M9 7V5h6v2"></path>
-                <path d="M6.5 7l.8 12a2 2 0 0 0 2 1.8h5.4a2 2 0 0 0 2-1.8L17.5 7"></path>
-                <path d="M10 11v6M14 11v6"></path>
-              </svg>
-              <span>Temizle</span>
-            </button>
-
-            <button type="button" id="exportBtn" class="tool-btn" title="PNG olarak kaydet">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 4v10"></path>
-                <path d="M8 10l4 4 4-4"></path>
-                <path d="M5 19h14"></path>
-              </svg>
-              <span>PNG</span>
-            </button>
-
-            <button type="button" id="recordBtn" class="tool-btn record-btn" aria-pressed="false" title="Ekran kaydı başlat (en fazla 10 dakika)">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="7"></circle>
-                <circle cx="12" cy="12" r="3.1" fill="currentColor" stroke="none"></circle>
-              </svg>
-              <span id="recordLabel">Kaydet</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="toolbar-end">
-        <div id="recIndicator" class="rec-indicator" role="status" aria-live="polite" hidden>
-          <span class="rec-dot" aria-hidden="true"></span>
-          <span>REC</span>
-        </div>
-
-        <div class="dock-group" role="group" aria-label="Araç çubuğu konumu">
-          <button type="button" id="dockLeft" class="icon-btn dock-btn" aria-label="Araç çubuğunu sola yerleştir" title="Sola yerleştir" aria-pressed="true">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 4v16"></path>
-              <path d="M9 12h10M15 8l-4 4 4 4"></path>
-            </svg>
-          </button>
-          <button type="button" id="dockRight" class="icon-btn dock-btn" aria-label="Araç çubuğunu sağa yerleştir" title="Sağa yerleştir" aria-pressed="false">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 4v16"></path>
-              <path d="M15 12H5m4-4-4 4 4 4"></path>
-            </svg>
-          </button>
-        </div>
-
-        <button type="button" id="settingsBtn" class="icon-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel" aria-label="Ayarlar" title="Ayarlar">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"></path>
-          </svg>
-        </button>
-
-        <button type="button" id="collapseBtn" class="icon-btn collapse-btn" aria-expanded="true" aria-controls="toolbarMain" aria-label="Araç çubuğunu daralt" title="Daralt">
-          <svg class="icon collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M8 14l4-4 4 4"></path>
-            <path d="M8 9l4-4 4 4"></path>
-          </svg>
-        </button>
+      <div id="recIndicator" class="rec-indicator" role="status" aria-live="polite" hidden>
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span>REC</span>
       </div>
     </div>
   </header>
+
+  <button type="button" id="pagePrev" class="page-corner is-left" aria-label="Önceki sayfa" title="Önceki sayfa (PageUp)" disabled><svg data-lucide="ChevronLeft" class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+  <button type="button" id="pageNext" class="page-corner is-right" aria-label="Sonraki sayfa" title="Sonraki sayfa (PageDown)"><svg data-lucide="ChevronRight" class="glyph when-next" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><svg data-lucide="FilePlus" class="glyph when-new" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M9 15h6"></path><path d="M12 18v-6"></path></svg></button>
 
   <main id="stage" class="stage">
     <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
@@ -255,9 +64,7 @@
 
       <div id="curtainWindow" class="curtain-window" tabindex="0" role="group" aria-label="Perde penceresi. Taşımak için yön tuşlarını, boyutlandırmak için Shift ile yön tuşlarını kullanın.">
         <span class="curtain-hint">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"></path>
-          </svg>
+          <svg data-lucide="Move" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20"></path><path d="m15 19-3 3-3-3"></path><path d="m19 9 3 3-3 3"></path><path d="M2 12h20"></path><path d="m5 9-3 3 3 3"></path><path d="m9 5 3-3 3 3"></path></svg>
           Sürükle
         </span>
         <span id="curtainResize" class="curtain-resize" aria-hidden="true"></span>
@@ -268,220 +75,118 @@
   <div id="brushCursor" class="brush-cursor" aria-hidden="true" hidden></div>
   <div id="flashOverlay" class="flash-overlay" aria-hidden="true" hidden></div>
 
-  <section id="stylePanel" class="popover style-panel" role="dialog" aria-modal="false" aria-labelledby="stylePanelTitle" tabindex="-1" hidden>
-    <div class="panel-head">
-      <div>
-        <h2 id="stylePanelTitle">Renk ve kalınlık</h2>
-        <p class="panel-note">24 renk · 3 kalem kalınlığı</p>
-      </div>
-      <button type="button" id="styleClose" class="icon-btn" aria-label="Stil panelini kapat">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18"></path>
-        </svg>
-      </button>
+  <section id="stylePanel" class="popover style-panel" data-kind="pen" role="dialog" aria-modal="false" aria-label="Kalem ve renk" tabindex="-1" hidden>
+    <div class="kind-tabs" role="group" aria-label="Kalem türü">
+      <button type="button" class="kind-tab" data-tool="pen" aria-pressed="true" title="Kalem (P)"><svg data-lucide="Pen" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></svg>Kalem</button>
+      <button type="button" class="kind-tab" data-tool="highlighter" aria-pressed="false" title="Fosforlu kalem (H)"><svg data-lucide="Highlighter" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"></path><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path></svg>Fosforlu</button>
     </div>
-
-    <div id="paletteGrid" class="swatch-grid" role="group" aria-label="Kalem renkleri"></div>
-
-    <div class="option-block">
-      <span class="option-label" id="penWidthLabel">Kalem kalınlığı</span>
-      <div id="penWidthGroup" class="seg" role="group" aria-labelledby="penWidthLabel">
-        <button type="button" data-pen-width="2" aria-pressed="false"><span class="width-dot width-dot-thin"></span>İnce</button>
-        <button type="button" data-pen-width="4" aria-pressed="true"><span class="width-dot width-dot-medium"></span>Orta</button>
-        <button type="button" data-pen-width="8" aria-pressed="false"><span class="width-dot width-dot-thick"></span>Kalın</button>
-      </div>
+    <div id="penWidthGroup" class="width-row" role="group" aria-label="Kalınlık">
+      <button type="button" data-pen-width="1" aria-pressed="false" aria-label="Çok ince" title="Çok ince"><span style="--dot: 4px"></span></button>
+      <button type="button" data-pen-width="2" aria-pressed="false" aria-label="İnce" title="İnce"><span style="--dot: 7px"></span></button>
+      <button type="button" data-pen-width="4" aria-pressed="true" aria-label="Orta" title="Orta"><span style="--dot: 11px"></span></button>
+      <button type="button" data-pen-width="8" aria-pressed="false" aria-label="Kalın" title="Kalın"><span style="--dot: 16px"></span></button>
+      <button type="button" data-pen-width="14" aria-pressed="false" aria-label="Çok kalın" title="Çok kalın"><span style="--dot: 22px"></span></button>
+      <button type="button" data-pen-width="22" aria-pressed="false" aria-label="En kalın" title="En kalın"><span style="--dot: 28px"></span></button>
     </div>
-
-    <div class="option-block">
-      <span class="option-label" id="eraserSizeLabel">Silgi boyu</span>
-      <div id="eraserGroup" class="seg" role="group" aria-labelledby="eraserSizeLabel">
-        <button type="button" data-eraser-size="24" aria-pressed="true"><span class="width-dot width-dot-medium"></span>Küçük</button>
-        <button type="button" data-eraser-size="48" aria-pressed="false"><span class="width-dot width-dot-thick"></span>Büyük</button>
-      </div>
+    <div id="paletteGrid" class="swatch-grid" role="group" aria-label="Renkler"></div>
+    <div class="custom-color">
+      <span class="option-label">Özel renk</span>
+      <input id="hueRange" class="color-range is-hue" type="range" min="0" max="359" value="0" aria-label="Renk tonu">
+      <input id="shadeRange" class="color-range is-shade" type="range" min="12" max="92" value="50" aria-label="Koyuluk">
     </div>
   </section>
 
-  <section id="shapePanel" class="popover shape-panel" role="dialog" aria-modal="false" aria-labelledby="shapePanelTitle" tabindex="-1" hidden>
-    <div class="panel-head">
-      <div>
-        <h2 id="shapePanelTitle">Şekiller</h2>
-        <p class="panel-note">Sürükleyerek boyutlandır · Kalem basıncı isteğe bağlı</p>
-      </div>
-      <button type="button" id="shapeClose" class="icon-btn" aria-label="Şekil panelini kapat">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18"></path>
-        </svg>
-      </button>
+  <section id="eraserPanel" class="popover eraser-panel" role="dialog" aria-modal="false" aria-label="Silgi" tabindex="-1" hidden>
+    <div id="eraserGroup" class="icon-grid" role="group" aria-label="Silgi boyu">
+      <button type="button" class="grid-btn" data-eraser-size="16" aria-pressed="false" aria-label="Çok küçük" title="Çok küçük"><svg data-lucide="Eraser" class="icon" style="--size: 20px" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"></path><path d="m5.082 11.09 8.828 8.828"></path></svg></button>
+      <button type="button" class="grid-btn" data-eraser-size="24" aria-pressed="true" aria-label="Küçük" title="Küçük"><svg data-lucide="Eraser" class="icon" style="--size: 26px" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"></path><path d="m5.082 11.09 8.828 8.828"></path></svg></button>
+      <button type="button" class="grid-btn" data-eraser-size="48" aria-pressed="false" aria-label="Orta" title="Orta"><svg data-lucide="Eraser" class="icon" style="--size: 33px" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"></path><path d="m5.082 11.09 8.828 8.828"></path></svg></button>
+      <button type="button" class="grid-btn" data-eraser-size="80" aria-pressed="false" aria-label="Büyük" title="Büyük"><svg data-lucide="Eraser" class="icon" style="--size: 42px" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"></path><path d="m5.082 11.09 8.828 8.828"></path></svg></button>
     </div>
+    <button type="button" id="curtainBtn" class="menu-item" aria-pressed="false" title="Perde (Space)"><svg data-lucide="Blinds" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18"></path><path d="M20 7H8"></path><path d="M20 11H8"></path><path d="M10 19h10"></path><path d="M8 15h12"></path><path d="M4 3v14"></path><circle cx="4" cy="19" r="2"></circle></svg><span>Perde</span></button>
+  </section>
 
-    <div id="shapeGrid" class="shape-grid" role="group" aria-label="Şekil araçları">
-      <button type="button" class="shape-option" data-shape="line" aria-pressed="false" title="Çizgi (L)">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
-          <path d="M5.5 18.5L18.5 5.5"></path>
-          <circle cx="5.5" cy="18.5" r="1.3"></circle>
-          <circle cx="18.5" cy="5.5" r="1.3"></circle>
-        </svg>
-        <span>Çizgi</span>
-        <kbd>L</kbd>
-      </button>
-      <button type="button" class="shape-option" data-shape="arrow" aria-pressed="false" title="Ok (A)">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 18L20 6"></path>
-          <path d="M13.5 6H20v6.5"></path>
-        </svg>
-        <span>Ok</span>
-        <kbd>A</kbd>
-      </button>
-      <button type="button" class="shape-option" data-shape="rect" aria-pressed="false" title="Dikdörtgen (R)">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="4.5" y="5.5" width="15" height="13" rx="1.5"></rect>
-        </svg>
-        <span>Dikdörtgen</span>
-        <kbd>R</kbd>
-      </button>
-      <button type="button" class="shape-option" data-shape="ellipse" aria-pressed="false" title="Elips (O)">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-          <ellipse cx="12" cy="12" rx="8" ry="6.5"></ellipse>
-        </svg>
-        <span>Elips</span>
-        <kbd>O</kbd>
-      </button>
-      <button type="button" class="shape-option" data-shape="triangle" aria-pressed="false" title="Üçgen (T)">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 4.5L20 19H4l8-14.5Z"></path>
-        </svg>
-        <span>Üçgen</span>
-        <kbd>T</kbd>
-      </button>
-      <button type="button" class="shape-option" data-shape="star" aria-pressed="false" title="Yıldız (Y)">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"></path>
-        </svg>
-        <span>Yıldız</span>
-        <kbd>Y</kbd>
-      </button>
-      <button type="button" class="shape-option" data-shape="dashed-rect" aria-pressed="false" title="Kesikli dikdörtgen (K)">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2.4" aria-hidden="true">
-          <rect x="4.5" y="5.5" width="15" height="13" rx="1.5"></rect>
-        </svg>
-        <span>Kesikli</span>
-        <kbd>K</kbd>
-      </button>
+  <section id="shapePanel" class="popover shape-panel" role="dialog" aria-modal="false" aria-label="Şekiller ve arka plan" tabindex="-1" hidden>
+    <div id="shapeGrid" class="icon-grid" role="group" aria-label="Şekil araçları">
+      <button type="button" class="grid-btn" data-shape="line" aria-pressed="false" aria-label="Çizgi" title="Çizgi (L)"><svg data-lucide="Slash" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 2 22"></path></svg></button>
+      <button type="button" class="grid-btn" data-shape="dashed-line" aria-pressed="false" aria-label="Kesikli çizgi" title="Kesikli çizgi (D)"><svg data-lucide="Slash" class="icon is-dashed" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 2 22"></path></svg></button>
+      <button type="button" class="grid-btn" data-shape="arrow" aria-pressed="false" aria-label="Ok" title="Ok (A)"><svg data-lucide="MoveUpRight" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6"></path><path d="M19 5 5 19"></path></svg></button>
+      <button type="button" class="grid-btn" data-shape="rect" aria-pressed="false" aria-label="Dikdörtgen" title="Dikdörtgen (R)"><svg data-lucide="RectangleHorizontal" class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect></svg></button>
+      <button type="button" class="grid-btn" data-shape="ellipse" aria-pressed="false" aria-label="Elips" title="Elips (O)"><svg data-lucide="Circle" class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg></button>
+      <button type="button" class="grid-btn" data-shape="triangle" aria-pressed="false" aria-label="Üçgen" title="Üçgen (T)"><svg data-lucide="Triangle" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path></svg></button>
+      <button type="button" class="grid-btn" data-shape="star" aria-pressed="false" aria-label="Yıldız" title="Yıldız (Y)"><svg data-lucide="Star" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"></path></svg></button>
+      <button type="button" class="grid-btn" data-shape="dashed-rect" aria-pressed="false" aria-label="Kesikli dikdörtgen" title="Kesikli dikdörtgen (K)"><svg data-lucide="SquareDashed" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3a2 2 0 0 0-2 2"></path><path d="M19 3a2 2 0 0 1 2 2"></path><path d="M21 19a2 2 0 0 1-2 2"></path><path d="M5 21a2 2 0 0 1-2-2"></path><path d="M9 3h1"></path><path d="M9 21h1"></path><path d="M14 3h1"></path><path d="M14 21h1"></path><path d="M3 9v1"></path><path d="M21 9v1"></path><path d="M3 14v1"></path><path d="M21 14v1"></path></svg></button>
     </div>
-
-    <div class="setting-row option-block">
-      <div class="setting-copy">
-        <span class="setting-title">Kalem basıncı</span>
-        <small>Basınçlı kalemde çizgi kalınlığını 0,4×–1,6× arasında ölçekler.</small>
-      </div>
-      <button type="button" id="pressureToggle" class="switch" role="switch" aria-checked="false" aria-label="Kalem basıncı">
-        <span class="switch-knob" aria-hidden="true"></span>
-      </button>
+    <div id="shapeColors" class="swatch-grid" role="group" aria-label="Şekil rengi"></div>
+    <span class="option-label panel-section-gap">Arka plan</span>
+    <div id="paperGrid" class="paper-grid" role="group" aria-label="Arka plan">
+      <button type="button" class="paper-btn" data-paper="" aria-pressed="true"><span class="paper"><svg data-lucide="Monitor" class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg></span>Ekran</button>
+      <button type="button" class="paper-btn" data-paper="white" aria-pressed="false"><span class="paper is-white"></span>Beyaz</button>
+      <button type="button" class="paper-btn" data-paper="grid" aria-pressed="false"><span class="paper is-grid"></span>Kareli</button>
+      <button type="button" class="paper-btn" data-paper="lined" aria-pressed="false"><span class="paper is-lined"></span>Çizgili</button>
+      <button type="button" class="paper-btn" data-paper="black" aria-pressed="false"><span class="paper is-black"></span>Kara tahta</button>
+      <button type="button" id="paperImage" class="paper-btn"><span class="paper"><svg data-lucide="Image" class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg></span>Görsel…</button>
     </div>
   </section>
 
   <section id="pagePanel" class="popover page-panel" role="dialog" aria-modal="false" aria-labelledby="pagePanelTitle" tabindex="-1" hidden>
     <div class="panel-head">
-      <div>
-        <h2 id="pagePanelTitle">Sayfalar</h2>
-        <p id="pageStatus" class="panel-note" aria-live="polite">1 sayfa · Değişiklik yok</p>
-      </div>
-      <button type="button" id="pageClose" class="icon-btn" aria-label="Sayfa panelini kapat">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18"></path>
-        </svg>
-      </button>
+      <h2 id="pagePanelTitle">Sayfalar</h2>
+      <button type="button" id="pageClose" class="icon-btn" aria-label="Sayfa panelini kapat"><svg data-lucide="X" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
     </div>
 
-    <span class="option-label">Sayfa</span>
-    <div class="panel-list" role="group" aria-label="Sayfa işlemleri">
-      <button type="button" id="pageAdd" class="menu-item" title="Boş sayfa ekle">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M12 5v14M5 12h14"></path>
-        </svg>
-        <span>Yeni boş sayfa</span>
-      </button>
-      <button type="button" id="pageImage" class="menu-item" title="Bilgisayardan görsel yükle">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect>
-          <circle cx="9" cy="10" r="1.5"></circle>
-          <path d="M4.5 17l4.5-4.5 3.5 3.5 2.5-2.5 4.5 4.5"></path>
-        </svg>
-        <span>Görsel yükle…</span>
-      </button>
-      <button type="button" id="pageCapture" class="menu-item" title="Ekranın görüntüsünü arka plan yap">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3.5" y="5.5" width="17" height="12" rx="2"></rect>
-          <path d="M8 21h8M12 17.5V21"></path>
-        </svg>
-        <span>Ekran görüntüsü al</span>
-      </button>
-      <button type="button" id="pageBackgroundClear" class="menu-item" title="Sayfa arka planını kaldır">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 5h16v14H4z"></path>
-          <path d="M8 15l8-6"></path>
-        </svg>
-        <span>Arka planı kaldır</span>
-      </button>
-      <button type="button" id="pageDuplicate" class="menu-item" title="Bu sayfayı çoğalt">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="8" y="8" width="12" height="12" rx="2"></rect>
-          <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
-        </svg>
-        <span>Sayfayı çoğalt</span>
-      </button>
-      <button type="button" id="pageDelete" class="menu-item is-danger" title="Bu sayfayı sil" disabled>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 7h16"></path>
-          <path d="M9 7V5h6v2"></path>
-          <path d="M6.5 7l.8 12a2 2 0 0 0 2 1.8h5.4a2 2 0 0 0 2-1.8L17.5 7"></path>
-          <path d="M10 11v6M14 11v6"></path>
-        </svg>
-        <span>Sayfayı sil</span>
-      </button>
+    <div id="pageGrid" class="page-grid" role="group" aria-label="Sayfalar">
+      <button type="button" id="pageAdd" class="page-add" aria-label="Yeni sayfa" title="Yeni sayfa"><svg data-lucide="Plus" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
     </div>
 
-    <span class="option-label panel-section-gap">Proje</span>
-    <div class="panel-list" role="group" aria-label="Proje işlemleri">
-      <button type="button" id="projectSave" class="menu-item" title="Projeyi kaydet (Ctrl+S)">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 4v10"></path>
-          <path d="M8 10l4 4 4-4"></path>
-          <path d="M5 19h14"></path>
-        </svg>
-        <span>Projeyi kaydet…</span>
-        <kbd>Ctrl+S</kbd>
-      </button>
-      <button type="button" id="projectOpen" class="menu-item" title="Proje aç (Ctrl+O)">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3.5 7.5h6l2 2h9v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-11Z"></path>
-          <path d="M12 15v-5m-2 2 2-2 2 2"></path>
-        </svg>
-        <span>Proje aç…</span>
-        <kbd>Ctrl+O</kbd>
-      </button>
+    <span class="option-label panel-section-gap">Seçili sayfanın arka planı</span>
+    <div class="page-tools" role="group" aria-label="Seçili sayfanın arka planı">
+      <button type="button" id="pageImage" class="menu-item" title="Bilgisayardan görsel yükle"><svg data-lucide="Image" class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg><span>Görsel</span></button>
+      <button type="button" id="pageCapture" class="menu-item" title="Ekranın görüntüsünü arka plan yap"><svg data-lucide="Camera" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle></svg><span>Ekran</span></button>
+      <button type="button" id="pageBackgroundClear" class="menu-item" title="Arka planı kaldır"><svg data-lucide="ImageOff" class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="2" x2="22" y1="2" y2="22"></line><path d="M10.41 10.41a2 2 0 1 1-2.83-2.83"></path><line x1="13.5" x2="6" y1="13.5" y2="21"></line><line x1="18" x2="21" y1="12" y2="15"></line><path d="M3.59 3.59A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59"></path><path d="M21 15V5a2 2 0 0 0-2-2H9"></path></svg><span>Kaldır</span></button>
     </div>
-
-    <p class="panel-note panel-foot">Proje dosyaları <strong>.fkproj</strong> uzantılıdır; arka planlar ve çizimler birlikte saklanır.</p>
   </section>
+
+  <template id="pageCardTemplate">
+    <div class="page-card">
+      <button type="button" class="page-thumb"></button>
+      <div class="page-card-row">
+        <span class="page-number"></span>
+        <button type="button" class="icon-btn page-copy" title="Çoğalt"><svg data-lucide="Copy" class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button>
+        <button type="button" class="icon-btn page-remove" title="Sil"><svg data-lucide="Trash2" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+      </div>
+    </div>
+  </template>
 
   <section id="settingsPanel" class="popover settings-panel" role="dialog" aria-modal="false" aria-labelledby="settingsPanelTitle" tabindex="-1" hidden>
     <div class="panel-head">
       <div>
         <h2 id="settingsPanelTitle">Ayarlar</h2>
-        <p class="panel-note">Çizim davranışı ve ekran kilidi</p>
+
       </div>
       <button type="button" id="settingsClose" class="icon-btn" aria-label="Ayarlar panelini kapat">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18"></path>
-        </svg>
+        <svg data-lucide="X" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      </button>
+    </div>
+
+    <div class="tool-list" role="group" aria-label="Araçlar">
+      <button type="button" class="menu-item" data-tool="laser" aria-pressed="false" title="Lazer gösterici (G)"><svg data-lucide="Target" class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg><span>Lazer</span></button>
+      <button type="button" id="pageMenuBtn" class="menu-item" aria-haspopup="dialog" aria-controls="pagePanel"><svg data-lucide="Files" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"></path><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"></path><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"></path></svg><span>Sayfalar <span id="pageLabel">1/1</span></span></button>
+      <button type="button" id="exportBtn" class="menu-item" title="PNG olarak kaydet"><svg data-lucide="ImageDown" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"></path><path d="m14 19 3 3v-5.5"></path><path d="m17 22 3-3"></path><circle cx="9" cy="9" r="2"></circle></svg><span>PNG kaydet</span></button>
+      <button type="button" id="recordBtn" class="menu-item" aria-pressed="false" title="Ekran kaydı başlat (en fazla 10 dakika)"><svg data-lucide="Video" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg><span id="recordLabel">Ekran kaydı</span></button>
+      <button type="button" id="projectSave" class="menu-item" title="Projeyi kaydet (Ctrl+S)">
+        <svg data-lucide="Save" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg>
+        <span>Projeyi kaydet…</span>
+      </button>
+      <button type="button" id="projectOpen" class="menu-item" title="Proje aç (Ctrl+O)">
+        <svg data-lucide="FolderOpen" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>
+        <span>Proje aç…</span>
       </button>
     </div>
 
     <div class="setting-row">
       <div class="setting-copy">
         <span class="setting-title" id="smoothingLabel">Çizgi yumuşatma</span>
-        <small>Serbest çizimde ara noktaları yumuşatır.</small>
       </div>
       <button type="button" id="smoothingToggle" class="switch" role="switch" aria-checked="true" aria-labelledby="smoothingLabel">
         <span class="switch-knob" aria-hidden="true"></span>
@@ -491,63 +196,31 @@
     <div class="setting-row">
       <div class="setting-copy">
         <span class="setting-title" id="flashLabel">Ekran görüntüsü flaşı</span>
-        <small>Ekran yakalanırken kısa beyaz bir flaş gösterir.</small>
       </div>
       <button type="button" id="flashToggle" class="switch" role="switch" aria-checked="true" aria-labelledby="flashLabel">
         <span class="switch-knob" aria-hidden="true"></span>
       </button>
     </div>
 
-    <div class="setting-row setting-row-lock">
+    <div class="setting-row">
       <div class="setting-copy">
-        <span class="setting-title">Ekran kilidi</span>
-        <small id="lockHint">Tıklamaları anında alt uygulamaya geçirir; kaplama gizlenmez.</small>
+        <span class="setting-title">Kalem basıncı</span>
       </div>
-      <button type="button" id="lockToggle" class="btn btn-secondary btn-compact">Kilitle</button>
+      <button type="button" id="pressureToggle" class="switch" role="switch" aria-checked="false" aria-label="Kalem basıncı">
+        <span class="switch-knob" aria-hidden="true"></span>
+      </button>
     </div>
 
-    <p class="panel-note panel-foot">Kısayollar: P kalem, H fosforlu, E silgi, L çizgi, R dikdörtgen, O elips, T üçgen, U geri al, K kesikli, Space perde.</p>
-  </section>
+    <div class="setting-row">
+      <span class="setting-title">Menünün yeri</span>
+      <div class="dock-group" role="group" aria-label="Menünün yeri">
+        <button type="button" id="dockLeft" class="btn btn-secondary" aria-pressed="true">Sol</button>
+        <button type="button" id="dockRight" class="btn btn-secondary" aria-pressed="false">Sağ</button>
+      </div>
+    </div>
+    </section>
 
   <div id="toastRegion" class="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
-
-  <dialog id="clearDialog" class="modal" aria-labelledby="clearTitle" aria-describedby="clearDesc">
-    <div class="modal-body">
-      <div class="modal-icon" aria-hidden="true">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 7h16"></path>
-          <path d="M9 7V5h6v2"></path>
-          <path d="M6.5 7l.8 12a2 2 0 0 0 2 1.8h5.4a2 2 0 0 0 2-1.8L17.5 7"></path>
-          <path d="M10 11v6M14 11v6"></path>
-        </svg>
-      </div>
-      <h2 id="clearTitle">Bu sayfa temizlensin mi?</h2>
-      <p id="clearDesc">Bu sayfadaki bütün çizimler silinecek. Arka plan ve diğer sayfalar korunur. İşlem geri alınabilir.</p>
-      <div class="modal-actions">
-        <button type="button" id="clearCancel" class="btn btn-secondary">Vazgeç</button>
-        <button type="button" id="clearConfirm" class="btn btn-danger">Temizle</button>
-      </div>
-    </div>
-  </dialog>
-
-  <dialog id="unsavedDialog" class="modal" aria-labelledby="unsavedTitle" aria-describedby="unsavedDesc">
-    <div class="modal-body">
-      <div class="modal-icon modal-icon-warning" aria-hidden="true">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 4l9 16H3L12 4Z"></path>
-          <path d="M12 9v5"></path>
-          <path d="M12 17h.01"></path>
-        </svg>
-      </div>
-      <h2 id="unsavedTitle">Kaydedilmemiş değişiklikler</h2>
-      <p id="unsavedDesc">Devam etmeden önce değişiklikleri kaydetmek ister misiniz?</p>
-      <div class="modal-actions modal-actions-wide">
-        <button type="button" id="unsavedCancel" class="btn btn-secondary">Vazgeç</button>
-        <button type="button" id="unsavedDiscard" class="btn btn-secondary">Kaydetmeden devam</button>
-        <button type="button" id="unsavedSave" class="btn btn-primary">Kaydet</button>
-      </div>
-    </div>
-  </dialog>
 
   <script src="app.js"></script>
 </body>

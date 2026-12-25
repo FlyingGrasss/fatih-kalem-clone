@@ -1,18 +1,23 @@
 {
   "name": "fatih-kalem-overlay",
-  "version": "1.0.0",
-  "description": "Windows için şeffaf, her zaman üstte kalan akıllı tahta çizim aracı.",
+  "version": "1.5.0",
+  "description": "Windows ve Linux için şeffaf, her zaman üstte kalan akıllı tahta çizim aracı.",
   "main": "main.js",
   "author": "Fatih Kalem Clone",
   "license": "MIT",
   "private": true,
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win portable"
+    "icons": "node scripts/icons.mjs",
+    "build": "electron-builder --win nsis",
+    "build:linux": "electron-builder --linux deb"
   },
   "devDependencies": {
     "electron": "^45.4.1",
-    "electron-builder": "^26.18.0"
+    "electron-builder": "^26.18.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "build": {
     "appId": "com.fatihkalem.overlay",
@@ -30,13 +35,52 @@
     "win": {
       "target": [
         {
-          "target": "portable",
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "electronLanguages": [
+      "tr",
+      "en-US"
+    ],
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Fatih Kalem",
+      "installerLanguages": [
+        "tr_TR"
+      ],
+      "language": "1055",
+      "artifactName": "Fatih-Kalem-${version}-kurulum.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "deb",
           "arch": [
             "x64"
           ]
         }
       ],
-      "artifactName": "Fatih-Kalem-${version}-portable.${ext}"
+      "executableName": "fatih-kalem-overlay",
+      "category": "Education",
+      "icon": "build/icon.png",
+      "synopsis": "Ekran kalemi",
+      "executableArgs": [
+        "--ozone-platform=x11"
+      ],
+      "maintainer": "FlyingGrasss <FlyingGrasss@users.noreply.github.com>",
+      "syncDesktopName": true
+    },
+    "deb": {
+      "artifactName": "fatih-kalem_${version}_amd64.${ext}"
     }
-  }
+  },
+  "homepage": "https://github.com/FlyingGrasss/fatih-kalem-clone",
+  "desktopName": "fatih-kalem-overlay.desktop"
 }

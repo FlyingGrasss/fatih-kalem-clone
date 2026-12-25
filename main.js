@@ -39,10 +39,7 @@ const IMAGE_MIME_BY_EXTENSION = {
 
 let mainWindow = null;
 let drawingMode = true;
-let forceClose = false;
-let closeRequestSequence = 0;
-let pendingCloseRequest = null;
-let closeModeState = null;
+let menuRegions = [];
 
 const delay = (milliseconds) => new Promise((resolve) => {
   setTimeout(resolve, milliseconds);
@@ -54,12 +51,61 @@ function sendToRenderer(channel, payload) {
   }
 }
 
+// Drawing mode owns the whole screen. In hand mode the window only exists where
+// the menu is, so mouse and touch input everywhere else reaches the app below.
+//
+// Browsers and other Chromium apps stop drawing when a plain rectangular window
+// covers them, and Windows does not tell them when that ends: they look frozen.
+// They ignore windows with an irregular outline, so on Windows the shape always
+// carries one extra pixel, placed outside the window where nobody can see it.
+function applyInputRegion() {
+  if (!mainWindow || mainWindow.isDestroyed()) {
+    return;
+  }
+
+  if (process.platform === 'linux') {
+    const { width, height } = screen.getDisplayMatching(mainWindow.getBounds()).bounds;
+    mainWindow.setShape(drawingMode ? [{ x: 0, y: 0, width, height }] : menuRegions);
+    return;
+  }
+
+  const { width, height } = mainWindow.getBounds();
+  mainWindow.setShape([
+    ...(drawingMode ? [{ x: 0, y: 0, width, height }] : menuRegions),
+    { x: width + 8, y: height + 8, width: 1, height: 1 }
+  ]);
+}
+
+function setMenuRegions(regions) {
+  if (!Array.isArray(regions) || regions.length > 16) {
+    return;
+  }
+
+  const valid = regions.every((rect) => rect
+    && ['x', 'y', 'width', 'height'].every((key) => Number.isInteger(rect[key]) && rect[key] >= 0 && rect[key] <= 32767));
+
+  if (valid) {
+    menuRegions = regions.map(({ x, y, width, height }) => ({ x, y, width, height }));
+    applyInputRegion();
+  }
+}
+
+// Linux keeps ordinary windows out of the panel area, so drawing goes full
+// screen there and hand mode gives the panel back.
+function applyLinuxFullScreen() {
+  if (process.platform === 'linux' && mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.setFullScreen(drawingMode);
+  }
+}
+
 function applyDrawingMode() {
   if (!mainWindow || mainWindow.isDestroyed()) {
     return;
   }
 
-  mainWindow.setIgnoreMouseEvents(!drawingMode, { forward: true });
+  applyLinuxFullScreen();
+
+  applyInputRegion();
   sendToRenderer(MODE_CHANNEL, drawingMode);
 }
 
@@ -97,61 +143,6 @@ function setOverlayVisible(visible) {
   sendToRenderer(VISIBILITY_CHANNEL, visible);
 }
 
-function restoreCloseMode() {
-  if (!closeModeState) {
-    return;
-  }
-
-  const { wasVisible, wasDrawingMode } = closeModeState;
-  closeModeState = null;
-
-  if (!wasDrawingMode) {
-    setDrawingMode(false);
-  }
-
-  if (!wasVisible && mainWindow && !mainWindow.isDestroyed()) {
-    setOverlayVisible(false);
-  }
-}
-
-function requestCloseConfirmation() {
-  if (!mainWindow || mainWindow.isDestroyed() || pendingCloseRequest) {
-    return;
-  }
-
-  if (mainWindow.webContents.isLoadingMainFrame()) {
-    forceClose = true;
-    setImmediate(() => {
-      if (mainWindow && !mainWindow.isDestroyed()) {
-        mainWindow.close();
-      }
-    });
-    return;
-  }
-
-  const wasVisible = mainWindow.isVisible();
-  const wasDrawingMode = drawingMode;
-
-  closeModeState = { wasVisible, wasDrawingMode };
-
-  if (!wasVisible) {
-    setOverlayVisible(true);
-  }
-
-  // The native confirmation is a DOM dialog. Briefly allow pointer input so it
-  // is usable even when the overlay was locked in click-through mode.
-  if (!drawingMode) {
-    setDrawingMode(true);
-  }
-
-  mainWindow.setAlwaysOnTop(true, WINDOW_LEVEL);
-  mainWindow.focus();
-
-  const requestId = ++closeRequestSequence;
-  pendingCloseRequest = { requestId };
-  sendToRenderer('app:confirm-close', { requestId });
-}
-
 function createWindow() {
   const display = screen.getPrimaryDisplay();
   const { x, y, width, height } = display.bounds;
@@ -166,10 +157,10 @@ function createWindow() {
     transparent: true,
     backgroundColor: '#00000000',
     alwaysOnTop: true,
-    resizable: false,
+    resizable: process.platform === 'linux',
     minimizable: false,
     maximizable: false,
-    fullscreenable: false,
+    fullscreenable: process.platform === 'linux',
     skipTaskbar: false,
     focusable: true,
     hasShadow: false,
@@ -186,48 +177,31 @@ function createWindow() {
 
   mainWindow.setMenuBarVisibility(false);
   mainWindow.setAlwaysOnTop(true, WINDOW_LEVEL);
-  mainWindow.setIgnoreMouseEvents(!drawingMode, { forward: true });
 
   mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   mainWindow.webContents.on('will-navigate', (event) => {
     event.preventDefault();
   });
 
-  // The renderer keeps the authoritative dirty flag. Its beforeunload guard is
-  // ignored only after the custom confirmation flow explicitly allowed closing.
-  mainWindow.webContents.on('will-prevent-unload', (event) => {
-    if (forceClose) {
-      event.preventDefault();
-    }
-  });
-
-  mainWindow.on('close', (event) => {
-    if (forceClose) {
-      return;
-    }
-
-    event.preventDefault();
-    requestCloseConfirmation();
-  });
+  mainWindow.on('resize', applyInputRegion);
 
   mainWindow.once('ready-to-show', () => {
     if (!mainWindow || mainWindow.isDestroyed()) {
       return;
     }
 
+    applyInputRegion();
     mainWindow.show();
     mainWindow.focus();
+    applyLinuxFullScreen();
   });
 
   mainWindow.on('closed', () => {
     mainWindow = null;
-    pendingCloseRequest = null;
-    closeModeState = null;
   });
 
   mainWindow.webContents.on('render-process-gone', (_event, details) => {
     console.error('[Fatih Kalem] Renderer süreci kapandı.', details);
-    forceClose = true;
 
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.close();
@@ -308,7 +282,7 @@ async function withDialog(targetWindow, action) {
       if (wasAlwaysOnTop) {
         targetWindow.setAlwaysOnTop(true, WINDOW_LEVEL);
       }
-      targetWindow.setIgnoreMouseEvents(!drawingMode, { forward: true });
+      applyInputRegion();
     }
   }
 }
@@ -358,7 +332,7 @@ async function capturePrimaryDisplay() {
     if (mainWindow && !mainWindow.isDestroyed() && wasVisible) {
       mainWindow.showInactive();
       mainWindow.setAlwaysOnTop(true, WINDOW_LEVEL);
-      mainWindow.setIgnoreMouseEvents(!drawingMode, { forward: true });
+      applyInputRegion();
 
       if (hadFocus && drawingMode) {
         mainWindow.focus();
@@ -678,6 +652,18 @@ function registerIpcHandlers() {
     return { drawingMode };
   });
 
+  ipcMain.on('overlay:menu-regions', (event, regions) => {
+    if (isTrustedSender(event)) {
+      setMenuRegions(regions);
+    }
+  });
+
+  ipcMain.on('app:quit', (event) => {
+    if (isTrustedSender(event)) {
+      mainWindow.close();
+    }
+  });
+
   ipcMain.handle('capture:primary', async (event) => {
     assertTrustedSender(event);
     return capturePrimaryDisplay();
@@ -688,39 +674,20 @@ function registerIpcHandlers() {
   ipcMain.handle('project:save', (event, payload) => saveProject(event, payload));
   ipcMain.handle('project:open', (event) => openProjectFile(event));
   ipcMain.handle('recording:save', (event, payload) => saveRecording(event, payload));
-
-  ipcMain.on('app:close-response', (event, payload) => {
-    if (!isTrustedSender(event) || !pendingCloseRequest) {
-      return;
-    }
-
-    if (!payload || typeof payload !== 'object') {
-      return;
-    }
-
-    const requestId = Number(payload.requestId);
-    if (requestId !== pendingCloseRequest.requestId) {
-      return;
-    }
-
-    const shouldClose = payload.close === true;
-    pendingCloseRequest = null;
-
-    if (shouldClose) {
-      closeModeState = null;
-      if (mainWindow && !mainWindow.isDestroyed()) {
-        forceClose = true;
-        mainWindow.close();
-      }
-    } else {
-      restoreCloseMode();
-    }
-  });
 }
 
-const hasSingleInstanceLock = app.requestSingleInstanceLock();
+// The overlay needs window shapes and always-on-top, which Wayland does not
+// offer. The platform is chosen before this file runs, so the switch has to be
+// on the command line; the desktop launcher already passes it.
+const needsX11Restart = process.platform === 'linux'
+  && !process.argv.includes('--ozone-platform=x11')
+  && app.commandLine.getSwitchValue('ozone-platform') !== 'x11';
+const hasSingleInstanceLock = !needsX11Restart && app.requestSingleInstanceLock();
 
-if (!hasSingleInstanceLock) {
+if (needsX11Restart) {
+  app.relaunch({ args: [...process.argv.slice(1), '--ozone-platform=x11'] });
+  app.exit(0);
+} else if (!hasSingleInstanceLock) {
   app.quit();
 } else {
   app.on('second-instance', () => {
