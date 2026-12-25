@@ -30,7 +30,9 @@
       "main.js",
       "preload.js",
       "renderer/**/*",
-      "package.json"
+      "package.json",
+      "LICENSE",
+      "THIRD-PARTY-LICENSES.txt"
     ],
     "win": {
       "target": [
